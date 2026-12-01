@@ -20,13 +20,13 @@ const rewritten = (href: string) => {
 describe("links to the git-splice docs", () => {
 	it("point at the local docs site, anchors included", () => {
 		expect(
-			rewritten("https://roschaefer.github.io/git-splice/docs/sandbox/#any-page-in-a-sandbox"),
-		).toBe("http://localhost:3000/git-splice/docs/sandbox/#any-page-in-a-sandbox");
+			rewritten("https://git-splice.roschaefer.de/docs/getting-started/sandbox/#any-page-in-a-sandbox"),
+		).toBe("http://localhost:3000/docs/getting-started/sandbox/#any-page-in-a-sandbox");
 	});
 
 	it("leave other links alone", () => {
-		expect(rewritten("https://roschaefer.github.io/git-splicer/")).toBe(
-			"https://roschaefer.github.io/git-splicer/",
+		expect(rewritten("https://git-splice.roschaefer.de.example/")).toBe(
+			"https://git-splice.roschaefer.de.example/",
 		);
 		expect(rewritten("https://github.com/roschaefer/git-splice")).toBe(
 			"https://github.com/roschaefer/git-splice",

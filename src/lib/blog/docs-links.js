@@ -1,5 +1,5 @@
-export const docsSite = "https://roschaefer.github.io/git-splice";
-export const localDocsSite = "http://localhost:3000/git-splice";
+export const docsSite = "https://git-splice.roschaefer.de";
+export const localDocsSite = "http://localhost:3000";
 
 /** Points links to the git-splice docs at another copy of the site, e.g. one served locally. */
 export const rehypeDocsLinks =
