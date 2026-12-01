@@ -1,7 +1,7 @@
 ---
 id: jujutsu-jj
 series: git-splice
-seriesOrder: 25
+seriesOrder: 24
 title: "Jujutsu (jj)"
 description: "Wie sähe Splicing in jj aus, und was kann Git davon lernen?"
 topics: [git]
@@ -9,4 +9,4 @@ topics: [git]
 
 **Frage:** Wie sähe Splicing in jj aus, und was kann Git davon lernen?
 
-Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [Jujutsu compared](https://roschaefer.github.io/git-splice/test/comparisons/vcs/jj/).
+Mehr dazu in der Dokumentation von git-splice (auf Englisch): [Jujutsu compared](https://git-splice.roschaefer.de/docs/comparisons/vcs/jj/).

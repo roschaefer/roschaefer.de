@@ -1,7 +1,7 @@
 ---
 id: the-weak-parent
 series: git-splice
-seriesOrder: 20
+seriesOrder: 19
 title: "Der schwache Elternteil"
 description: "Was ist ein schwacher Elternteil, und warum braucht Splicing eine Beziehung, die schwächer ist als Git-Abstammung?"
 topics: [git]
@@ -11,4 +11,4 @@ topics: [git]
 
 - Title is jargon: find a question-shaped title before publishing
 
-Mehr dazu in der Dokumentation von git-splice (auf Englisch): [Weak parents](https://roschaefer.github.io/git-splice/docs/going-forward/weak-parents/).
+Mehr dazu in der Dokumentation von git-splice (auf Englisch): [Weak parents](https://git-splice.roschaefer.de/docs/design/going-forward/weak-parents/).

@@ -57,6 +57,6 @@ Der Synchronisationspunkt ist die Basis. Git vergleicht unsere und ihre Dateien 
 
 Synchronisieren verschiedene Branches zu verschiedenen Zeiten, kann es am Synchronisationspunkt zu Konflikten kommen. Das ist aber gewünscht, und wir lösen sie so, wie wir es von Git gewohnt sind.
 
-Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [The `.splice` file](https://roschaefer.github.io/git-splice/test/concepts/splice-file/).
+Mehr dazu in der Dokumentation von git-splice (auf Englisch): [The `.splice` file](https://git-splice.roschaefer.de/docs/concepts/).
 
 **Was bräuchtet ihr noch, um zwei Repositories dauerhaft zu synchronisieren?** Schreibt es mir in die Kommentare.

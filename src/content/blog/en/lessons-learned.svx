@@ -57,6 +57,6 @@ The sync point is the base. Git compares our files and theirs with it and takes 
 
 If different branches sync at different times, the sync point can conflict. But that's intended, and we resolve it the way we're used to in Git.
 
-More in the git-splice docs, where every command is tested: [The `.splice` file](https://roschaefer.github.io/git-splice/test/concepts/splice-file/).
+More in the git-splice docs: [The `.splice` file](https://git-splice.roschaefer.de/docs/concepts/).
 
 **What else would you need to keep two repositories in sync for good?** Write it in the comments below.

@@ -34,6 +34,6 @@ Splicing is a concept, not a tool. git-splice is its reference implementation, f
 
 So the name must not collide with the words of the version control system it's built into. Words like `pull`, `upstream` or `rebase` keep the meaning they have there. A new word like "splice" has to be coined: hardly anyone knows yet what a splice is in version control. Everyday words would be easier, but most of them are taken.
 
-More in the git-splice docs: [Why "splice"](https://roschaefer.github.io/git-splice/docs/design/name/).
+More in the git-splice docs: [Why the name "splice"](https://git-splice.roschaefer.de/docs/design/name/).
 
 **Can you think of a better name? Ideally an everyday word that no version control system uses yet.** Write it in the comments below.

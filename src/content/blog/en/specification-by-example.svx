@@ -27,7 +27,7 @@ test/scenarios/
 You can read them all here:
 
 ```text
-https://roschaefer.github.io/git-splice/test/scenarios/
+https://git-splice.roschaefer.de/docs/scenarios/
 ```
 
 ## Examples that run
@@ -61,6 +61,6 @@ The specification doesn't depend on Git. A tool for Sapling or Jujutsu that beha
 
 That I write the reference implementation at the same time shows that the specification can be built. And it keeps the specification honest: a scenario that no tool can fulfil shows up right away.
 
-More in the git-splice docs, where every command is tested: [Scenarios](https://roschaefer.github.io/git-splice/test/scenarios/).
+More in the git-splice docs, where every command is tested: [Scenarios](https://git-splice.roschaefer.de/docs/scenarios/).
 
 **Do you write down how your tool should behave before you build it?** Write it in the comments below.

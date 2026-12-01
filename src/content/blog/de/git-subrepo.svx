@@ -1,7 +1,7 @@
 ---
 id: git-subrepo
 series: git-splice
-seriesOrder: 23
+seriesOrder: 22
 title: "git-subrepo"
 description: "Wie geht git-subrepo dasselbe Problem an, und wo unterscheidet es sich vom Splicing?"
 topics: [git]
@@ -11,4 +11,4 @@ topics: [git]
 
 - Diagrams: `test/comparisons/third-party/git-subrepo-*.drawio.svg`
 
-Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [git-subrepo compared](https://roschaefer.github.io/git-splice/test/comparisons/third-party/git-subrepo/).
+Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [`git-subrepo` compared](https://git-splice.roschaefer.de/docs/comparisons/third-party/git-subrepo/).

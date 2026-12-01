@@ -34,6 +34,6 @@ Spleißen ist ein Konzept, kein Werkzeug. git-splice ist seine Referenzimplement
 
 Deshalb darf der Name nicht mit den Begriffen der Versionsverwaltung kollidieren, in die man ihn einbaut. Begriffe wie `pull`, `upstream` oder `rebase` behalten die Bedeutung, die sie dort haben. Ein neuer Begriff wie „Spleiß“ muss erst geprägt werden: Kaum jemand weiß bisher, was ein Spleiß in einer Versionsverwaltung ist. Alltägliche Wörter wären leichter, aber die meisten sind schon belegt.
 
-Mehr dazu in der Dokumentation von git-splice (auf Englisch): [Why "splice"](https://roschaefer.github.io/git-splice/docs/design/name/).
+Mehr dazu in der Dokumentation von git-splice (auf Englisch): [Why the name "splice"](https://git-splice.roschaefer.de/docs/design/name/).
 
 **Fällt euch ein besserer Name ein? Am liebsten ein alltägliches Wort, das noch keine Versionsverwaltung verwendet.** Schreibt es mir in die Kommentare.

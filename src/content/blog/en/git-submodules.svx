@@ -18,23 +18,34 @@ DESCRIPTION
      Inspects, updates and manages submodules.
 ```
 
-"Submodule" – that sounds like the right concept. But unfortunately, using them is quite error-prone. Let's have a look at why. So let's build an example:
+"Submodule" – that sounds like the right concept. But unfortunately, using them is quite error-prone. Let's have a look at why.
+
+## Run the examples yourself
+
+So let's build an example:
 
 ```console
 git clone https://github.com/roschaefer/git-splice.git
 cd git-splice
-nix develop -c just sandbox comparisons/git-submodule
+nix develop -c just sandbox 05-comparisons/01-git/01-git-submodule
 ```
 
-By the way: you can run the example yourself. These commands open a sandbox with the submodule and the monorepo, and every command prints what you see here. The [git-splice documentation](https://roschaefer.github.io/git-splice/docs/sandbox/#any-page-in-a-sandbox) explains how.
+By the way: you can run the example yourself. These commands open a sandbox with the submodule and the monorepo, and every command prints what you see here. The [git-splice documentation](https://git-splice.roschaefer.de/docs/getting-started/sandbox/#any-page-in-a-sandbox) explains how.
 
 The example builds a monorepo and another repository with 30 commits.
 
-Then we add the other repository to the monorepo as a submodule, and commit it. These two commands write to six places in total:
+Then we add the other repository to the monorepo as a submodule and commit it. That writes to six places in total. We then inspect the gitlink and the committed `.gitmodules`:
 
 ```console
-git submodule add https://git.example.com/lib.git vendor/lib
-git commit -m "add lib as a submodule"
+$ git submodule add -q \
+>   https://git.example.com/lib.git vendor/lib
+$ git commit -q -m "add lib as a submodule"
+$ git ls-tree --abbrev=7 HEAD vendor/lib
+160000 commit bafd496	vendor/lib
+$ cat .gitmodules
+[submodule "vendor/lib"]
+	path = vendor/lib
+	url = https://git.example.com/lib.git
 ```
 
 ## Where a submodule keeps its state
@@ -52,7 +63,7 @@ monorepo/
 
 - The root folder has one more file, `.gitmodules`. It gives the submodule a name and stores the folder path to the submodule and its upstream URL, much like a `git remote`.
 
-There are also [four more places](https://roschaefer.github.io/git-splice/test/comparisons/git-submodule/#where-a-submodule-keeps-its-state) where Git keeps a submodule. But only the two above end up in the commit.
+There are also [four more places](https://git-splice.roschaefer.de/docs/comparisons/git/git-submodule/#where-a-submodule-keeps-its-state) where Git keeps a submodule. But only the two above end up in the commit.
 
 ## Mistake 1: low cohesion
 
@@ -61,17 +72,14 @@ Cohesion is a term from software design. Robert C. Martin put it as the Common C
 Because the monorepo stores only the submodule's commit ID, it doesn't see the submodule's files. Say I change one file inside the submodule and one outside it:
 
 ```console
-echo "fix" >>vendor/lib/src/parse.txt
-echo "call parse()" >>app/main.txt
-```
-
-Then `git status` doesn't even show me the changes inside the submodule. It only tells me that the pointer to the submodule changed:
-
-```console
+$ echo "fix" >>vendor/lib/src/parse.txt
+$ echo "call parse()" >>app/main.txt
 $ git status --short
  M app/main.txt
  m vendor/lib
 ```
+
+`git status` shows the changed file in the monorepo, but only the folder of the submodule. It does not show which file changed inside it.
 
 For this one change I need two commits in two repositories. First the bugfix *f* in the submodule, then *b* in the monorepo, which records nothing but the new pointer to *f*:
 
@@ -108,7 +116,8 @@ monorepo/
 Submodules also keep global state outside the worktree, for example in the monorepo's `.git/config`. All worktrees share that file. I often use several worktrees to work in parallel. If I change the configuration in one worktree, for example the upstream URL, I've changed it *in all worktrees*:
 
 ```console
-$ git -C ../feature config submodule.vendor/lib.url https://git.example.com/lib-fork.git
+$ git -C ../feature config submodule.vendor/lib.url \
+    https://git.example.com/lib-fork.git
 $ git config submodule.vendor/lib.url
 https://git.example.com/lib-fork.git
 ```
@@ -130,6 +139,6 @@ From within the monorepo, a single commit *c* could change the submodule's files
 
 Only when I decide to bring the bugfix to the submodule's repository would I send a commit there.
 
-More in the git-splice docs, where every command is tested: [`git submodule` compared](https://roschaefer.github.io/git-splice/test/comparisons/git-submodule/).
+More in the git-splice docs, where every command is tested: [`git submodule` compared](https://git-splice.roschaefer.de/docs/comparisons/git/git-submodule/).
 
 **Have you ever used Git submodules, and what was your developer experience?** Write it in the comments below.

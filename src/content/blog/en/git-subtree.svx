@@ -23,19 +23,19 @@ DESCRIPTION
 
 That's a promising concept too, because all commits then live in the same monorepo. So the standard commands like `git status` and `git log` work just the way you're used to.
 
-Let's look at an example. The monorepo has 40 commits, the other repository 30:
+Let's look at an example. The monorepo has 40 commits, the other repository 30. `git subtree` pulls the other repository's whole history into the monorepo. Afterwards, the monorepo has 71 commits:
 
 ```console
-git subtree add --prefix=vendor/lib \
-  https://git.example.com/lib.git main
-```
-
-However, `git subtree` pulls the other repository's whole history into the monorepo. Afterwards, the monorepo has 71 commits:
-
-```console
+$ git subtree add -q --prefix=vendor/lib \
+>   https://git.example.com/lib.git main
+git fetch https://git.example.com/lib.git main
+From $COMPARISON/upstream/lib
+ * branch            main       -> FETCH_HEAD
+$ git rev-list --count HEAD
+71
 $ git log --graph --format=%s -4
 *   Add 'vendor/lib/' from commit 'bafd496b1f4512a95b69464604f3da428aa9e33b'
-|\
+|\  
 | * lib commit 30
 | * lib commit 29
 | * lib commit 28
@@ -82,6 +82,6 @@ Because the sync points live only in the commit messages, they get lost as soon 
 
 All of this shows: `git subtree` is the wrong tool if you want to synchronize two repositories with different histories back and forth. It's a good fit, though, if you want to turn two repositories into one. But that's not our use case.
 
-More in the git-splice docs, where every command is tested: [`git subtree` compared](https://roschaefer.github.io/git-splice/test/comparisons/git-subtree/).
+More in the git-splice docs, where every command is tested: [`git subtree` compared](https://git-splice.roschaefer.de/docs/comparisons/git/git-subtree/).
 
 **Have you ever used Git subtrees in order to vendor another repository?** Write it in the comments below.

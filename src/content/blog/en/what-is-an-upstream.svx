@@ -12,4 +12,4 @@ topics: [git]
 - Fundamentals episode
 - Could merge with “How to key an upstream”
 
-More in the git-splice docs, where every command is tested: [Upstreams](https://roschaefer.github.io/git-splice/test/concepts/upstreams/).
+More in the git-splice docs, where every command is tested: [Upstreams](https://git-splice.roschaefer.de/docs/concepts/upstreams/).

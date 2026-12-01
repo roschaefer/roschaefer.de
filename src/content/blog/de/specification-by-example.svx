@@ -27,7 +27,7 @@ test/scenarios/
 Ihr könnt sie alle hier nachlesen:
 
 ```text
-https://roschaefer.github.io/git-splice/test/scenarios/
+https://git-splice.roschaefer.de/docs/scenarios/
 ```
 
 ## Beispiele, die laufen
@@ -61,6 +61,6 @@ Die Spezifikation hängt nicht an Git. Ein Werkzeug für Sapling oder Jujutsu, d
 
 Dass ich gleichzeitig die Referenzimplementierung schreibe, zeigt, dass sich die Spezifikation umsetzen lässt. Und es hält die Spezifikation ehrlich: Ein Szenario, das kein Werkzeug erfüllen kann, fällt sofort auf.
 
-Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [Scenarios](https://roschaefer.github.io/git-splice/test/scenarios/).
+Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [Scenarios](https://git-splice.roschaefer.de/docs/scenarios/).
 
 **Schreibt ihr auf, wie sich euer Werkzeug verhalten soll, bevor ihr es baut?** Schreibt es mir in die Kommentare.

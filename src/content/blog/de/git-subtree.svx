@@ -23,19 +23,19 @@ DESCRIPTION
 
 Auch das ist ein vielversprechendes Konzept, denn dadurch leben alle Commits im selben Monorepo. Die Standardbefehle wie `git status` und `git log` funktionieren also so, wie man es gewohnt ist.
 
-Wir schauen uns das an einem Beispiel an. Das Monorepo hat 40 Commits, das andere Repository 30:
+Wir schauen uns das an einem Beispiel an. Das Monorepo hat 40 Commits, das andere Repository 30. `git subtree` zieht dabei die gesamte Historie des anderen Repos mit ins Monorepo. Danach hat das Monorepo 71 Commits:
 
 ```console
-git subtree add --prefix=vendor/lib \
-  https://git.example.com/lib.git main
-```
-
-Allerdings zieht `git subtree` dabei die gesamte Historie des anderen Repos mit ins Monorepo. Danach hat das Monorepo 71 Commits:
-
-```console
+$ git subtree add -q --prefix=vendor/lib \
+>   https://git.example.com/lib.git main
+git fetch https://git.example.com/lib.git main
+From $COMPARISON/upstream/lib
+ * branch            main       -> FETCH_HEAD
+$ git rev-list --count HEAD
+71
 $ git log --graph --format=%s -4
 *   Add 'vendor/lib/' from commit 'bafd496b1f4512a95b69464604f3da428aa9e33b'
-|\
+|\  
 | * lib commit 30
 | * lib commit 29
 | * lib commit 28
@@ -82,6 +82,6 @@ Weil die Synchronisationspunkte nur in den Commit-Nachrichten stehen, gehen sie 
 
 All das zeigt: `git subtree` ist das falsche Werkzeug, wenn man zwei Repositories mit unterschiedlichen Historien hin und her synchronisieren möchte. Gut geeignet ist es dagegen, wenn man aus zwei Repositories eins machen möchte. Das ist in unserem Anwendungsfall aber nicht so.
 
-Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [`git subtree` compared](https://roschaefer.github.io/git-splice/test/comparisons/git-subtree/).
+Mehr dazu in der Dokumentation von git-splice, in der jeder Befehl getestet ist (auf Englisch): [`git subtree` compared](https://git-splice.roschaefer.de/docs/comparisons/git/git-subtree/).
 
 **Habt ihr schon mal Git-Subtrees benutzt, um ein anderes Repository zu vendoren?** Schreibt es mir in die Kommentare.
