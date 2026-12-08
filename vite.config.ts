@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { mdsvex } from "mdsvex";
 import { defineConfig } from "vitest/config";
 import { localDocsSite, rehypeDocsLinks } from "./src/lib/blog/docs-links.js";
+import { highlighter } from "./src/lib/blog/highlight.js";
 
 const workspaceRoot = new URL(".", import.meta.url).pathname;
 const blogContentRoot = join(workspaceRoot, "src/content/blog");
@@ -66,6 +67,7 @@ export default defineConfig(({ command }) => ({
 				mdsvex({
 					extensions: markdownExtensions,
 					layoutPropForwarding: "runes",
+					highlight: { highlighter },
 					rehypePlugins,
 				}),
 				vitePreprocess(),

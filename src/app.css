@@ -250,9 +250,24 @@
 		border: 1px solid var(--color-brand-line);
 		border-radius: 1rem;
 		background: #080b10;
+		color: #d3d7df;
 		padding: 1.25rem;
 		font-size: 0.88em;
 		line-height: 1.55;
+	}
+
+	.blog-prose pre.shiki span {
+		color: var(--shiki-dark);
+	}
+
+	:root[data-theme="light"] .blog-prose pre {
+		border-color: #c9d1db;
+		background: #f3f5f8;
+		color: #081421;
+	}
+
+	:root[data-theme="light"] .blog-prose pre.shiki span {
+		color: var(--shiki-light);
 	}
 
 	.blog-prose table {
