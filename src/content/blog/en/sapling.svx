@@ -1,0 +1,12 @@
+---
+id: sapling
+series: git-splice
+seriesOrder: 24
+title: "Sapling"
+description: "What does Sapling do differently, and does it make splicing unnecessary?"
+topics: [git]
+---
+
+**Question:** What does Sapling do differently, and does it make splicing unnecessary?
+
+More in the git-splice docs: [Sapling compared](https://git-splice.roschaefer.de/docs/comparisons/vcs/sapling/).
