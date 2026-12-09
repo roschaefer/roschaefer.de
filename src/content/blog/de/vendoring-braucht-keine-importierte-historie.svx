@@ -31,7 +31,7 @@ Diese Form ist kein zufälliges Bookkeeping. Spätere `git subtree`-Befehle such
 
 Diese Kritik traf meinen Eindruck: `git subtree` verlangt überraschende Historie als Preis dafür, dass vendorter Code wie normale Dateien behandelt werden kann. Ich hatte die Befehle automatisiert, aber die Automatisierung entfernte diese Kopplung nicht.
 
-## Welche Historie muss welches Repository erklären?
+## Welche Historie erklärt welches Repository?
 
 Der Wendepunkt war, zwei Fragen zu trennen.
 
@@ -58,7 +58,7 @@ Für Vendoring genügt ein gewöhnlicher Monorepo-Commit plus eingecheckte Upstr
 
 `P` ändert den Ordner und seine `.splice`-Datei gemeinsam. Die Datei hält fest, welcher Upstream-Baum integriert wurde. Gefetchte Upstream-Commits können für Merges und Inspektion unter privaten Refs liegen, ohne Vorfahren des Monorepo-Branches zu werden.
 
-## Für den Push lässt sich die andere Sicht rekonstruieren
+## Der Push kann die andere Sicht rekonstruieren
 
 Lokale Monorepo-Commits müssen im Upstream weiterhin sinnvolle Commits werden. Dafür muss die rekonstruierte Historie nicht im Monorepo-Graph gespeichert werden.
 

@@ -1,7 +1,7 @@
 ---
 id: package-managers
 series: git-splice
-seriesOrder: 25
+seriesOrder: 26
 title: "Package managers"
 description: "Nested splices form a dependency graph, like packages do. But a package manager refers to packages, and a splice contains its files: that decides what diamonds and cycles mean."
 topics: [git]
@@ -9,10 +9,10 @@ topics: [git]
 
 git-splice isn't meant to become a package manager. But since splices can nest, they form a dependency graph, and npm, Yarn or Cargo have solved many of the same problems.
 
-A lot maps directly:
+git-splice borrows their ideas:
 
 ```text
-package manager             git-splice
+idea from package managers  in git-splice
 package name                upstream
 version range, e.g. ^1.2    the upstream branch it syncs with
 exact version in lockfile   the synced commit in .splice

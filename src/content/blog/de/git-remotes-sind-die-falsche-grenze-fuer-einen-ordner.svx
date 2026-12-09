@@ -38,7 +38,7 @@ Nun sendet Git den `main`-Branch des Monorepos samt aller anderen Ordner und ihr
 
 Den Branch danach zu löschen macht die Daten nicht wieder privat. Wer sie gefetcht oder geforkt hat, besitzt eine Kopie; Hosting-Anbieter können weiterhin über ihre SHA erreichbare Objekte behalten.
 
-## Meine erste Reaktion behandelte es als Bedienfehler
+## Zuerst hielt ich es für einen Bedienfehler
 
 Die unmittelbare Lösung war ein `pre-push`-Hook. Er untersuchte ausgehende Commits und verweigerte einen Monorepo-förmigen Baum für ein Subtree-Remote.
 

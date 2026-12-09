@@ -1,7 +1,7 @@
 ---
 id: package-managers
 series: git-splice
-seriesOrder: 25
+seriesOrder: 26
 title: "Paketmanager"
 description: "Verschachtelte Splices bilden einen Abhängigkeitsgraphen, wie Pakete. Aber ein Paketmanager verweist auf Pakete, und ein Splice enthält seine Dateien: Das entscheidet, was Diamanten und Zyklen bedeuten."
 topics: [git]
@@ -9,10 +9,10 @@ topics: [git]
 
 git-splice soll kein Paketmanager werden. Aber weil Splices sich verschachteln lassen, bilden sie einen Abhängigkeitsgraphen, und npm, Yarn oder Cargo haben viele der gleichen Probleme schon gelöst.
 
-Vieles lässt sich direkt übertragen:
+git-splice übernimmt ihre Ideen:
 
 ```text
-Paketmanager                git-splice
+Idee aus Paketmanagern      in git-splice
 Paketname                   Upstream
 Versionsbereich, z.B. ^1.2  der Upstream-Branch des Splices
 exakte Version im Lockfile  synchronisierter Commit in .splice
