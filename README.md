@@ -138,6 +138,7 @@ Important deployment behavior:
 - `/` redirects to `/de` or `/en` via a Netlify edge function based on `Accept-Language`
 - `/resume.json` redirects to `/de/resume.json` or `/en/resume.json`
 - human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `netlify.toml`
+- `.github/workflows/scheduled-rebuild.yml` triggers a Netlify build on the first of every month, because durations and "last used" labels are computed at build time. It needs a Netlify build hook URL in the repository secret `NETLIFY_BUILD_HOOK_URL`.
 
 ## PDF Build And Deploy
 
