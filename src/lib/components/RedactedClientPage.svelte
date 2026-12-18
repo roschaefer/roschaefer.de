@@ -5,7 +5,6 @@ import { openGraphLocales, otherLocale } from "#lib/config/locales.ts";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
-import { markUsed } from "#lib/utils/mark-used.ts";
 import { imprint } from "#routes/[lang=lang]/[slug=imprint]/slugs.ts";
 import { privacy } from "#routes/[lang=lang]/[slug=privacy]/slugs.ts";
 import { redactedClient } from "#routes/[lang=lang]/[slug=redactedClient]/slugs.ts";
@@ -22,22 +21,6 @@ const alternateUrl = $derived(`${siteUrl}${alternatePath}`);
 const ogLocale = $derived(openGraphLocales[locale]);
 const imprintPath = $derived(imprint.path(locale));
 const privacyPath = $derived(privacy.path(locale));
-markUsed(() => [
-	imprint,
-	privacy,
-	redactedClient,
-	siteImage,
-	siteName,
-	siteUrl,
-	m,
-	pageUrl,
-	alternateUrl,
-	ogLocale,
-	imprintPath,
-	privacyPath,
-	PageShell,
-	ContactLinks,
-]);
 </script>
 
 <svelte:head>

@@ -2,7 +2,6 @@
 import { getResume } from "#lib/data/resume.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	locale: Locale;
@@ -10,7 +9,6 @@ interface Props {
 
 const { locale }: Props = $props();
 const basics = $derived(getResume(locale).basics);
-markUsed(() => [m, locale, basics]);
 </script>
 
 <ul class="flex flex-wrap gap-x-8 gap-y-2 list-none p-0">

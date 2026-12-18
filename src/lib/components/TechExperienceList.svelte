@@ -5,7 +5,6 @@ import { projectEntryId, skillEntryId } from "#lib/data/resume.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 type Entry = SiteContent["techExperience"][number];
 type SortKey = "name" | "totalMonths" | "projectCount" | "lastUsedMonth";
@@ -145,26 +144,6 @@ const collapse = async () => {
 onMount(() => {
 	enhanced = true;
 });
-
-markUsed(() => [
-	linkableProjectIds,
-	visibleEntries,
-	t,
-	expand,
-	collapse,
-	m,
-	skillProjectListId,
-	SkillProjectMentions,
-	toggleSort,
-	ariaSortFor,
-	rowClass,
-	durationLabel,
-	projectsLabel,
-	recencyLabel,
-	sortDirectionLabel,
-	projectCountLabel,
-	projectEntryId,
-]);
 </script>
 
 {#snippet sortButton(key: SortKey, label: string)}
