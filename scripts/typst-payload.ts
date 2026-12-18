@@ -26,6 +26,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 	de: {
 		dateLocale: "de-DE",
 		labels: {
+			documentTitle: "Lebenslauf",
 			skills: "Technologien",
 			skillsRecent: "Aktuelle Technologien",
 			languages: "Sprachen",
@@ -48,6 +49,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 	en: {
 		dateLocale: "en-US",
 		labels: {
+			documentTitle: "Resume",
 			skills: "Technologies",
 			skillsRecent: "Recent Technologies",
 			languages: "Languages",
