@@ -1,51 +1,24 @@
 import type { Locale } from "#lib/i18n.ts";
 import type { ResumeProject, ResumeSkill } from "#lib/types/resume.ts";
 import { formatMonthDuration } from "./duration.ts";
-import { createTechnologyAggregates } from "./technology-aggregate.ts";
-
-type SkillSignals = {
-	name: string;
-	totalMonths: number;
-	projectCount: number;
-	monthsSinceLastUsed: number;
-	lastUsedMonth: number;
-};
+import {
+	createTechExperience,
+	formatProjectCount,
+	type TechExperience,
+} from "./tech-experience.ts";
 
 export const formatSkillDuration = (months: number, locale: Locale): string =>
 	formatMonthDuration(months, locale);
 
-const formatProjectCount = (count: number, locale: Locale): string => {
-	if (locale === "de") {
-		return `${count} ${count === 1 ? "Projekt" : "Projekte"}`;
-	}
-
-	return `${count} ${count === 1 ? "project" : "projects"}`;
-};
-
 const formatLastUsedKeyword = (
-	lastUsedMonth: number,
-	monthsSinceLastUsed: number,
+	{ monthsSinceLastUsed, lastUsedLabel }: TechExperience,
 	locale: Locale,
 ): string => {
 	if (monthsSinceLastUsed === 0) {
 		return locale === "de" ? "aktuell im Einsatz" : "active now";
 	}
 
-	if (monthsSinceLastUsed < 12) {
-		const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
-			-monthsSinceLastUsed,
-			"month",
-		);
-		return locale === "de" ? `zuletzt ${relative}` : `last used ${relative}`;
-	}
-
-	const date = new Date(Date.UTC(Math.floor(lastUsedMonth / 12), lastUsedMonth % 12, 1));
-	const formattedDate = new Intl.DateTimeFormat(locale, {
-		month: "short",
-		year: "numeric",
-		timeZone: "UTC",
-	}).format(date);
-	return locale === "de" ? `zuletzt ${formattedDate}` : `last used ${formattedDate}`;
+	return locale === "de" ? `zuletzt ${lastUsedLabel}` : `last used ${lastUsedLabel}`;
 };
 
 const createSkillLevel = (
@@ -76,51 +49,33 @@ const createSkillLevel = (
 	return labels[tier];
 };
 
-const createSortScore = (
-	totalMonths: number,
-	projectCount: number,
-	monthsSinceLastUsed: number,
-): number => totalMonths + projectCount * 8 + Math.max(0, 24 - monthsSinceLastUsed) * 2;
-
 export const createResumeSkills = (
 	projects: ResumeProject[] = [],
 	locale: Locale,
 	now = new Date(),
-): ResumeSkill[] => {
-	const currentMonth = now.getUTCFullYear() * 12 + now.getUTCMonth();
-
-	return createTechnologyAggregates(projects, now)
-		.map(({ name, totalMonths, projectCount, lastUsedMonth }) => {
-			const monthsSinceLastUsed = Math.max(0, currentMonth - lastUsedMonth);
-
-			const signals: SkillSignals = {
-				name,
-				totalMonths,
-				projectCount,
-				monthsSinceLastUsed,
-				lastUsedMonth,
-			};
-
-			return {
-				...signals,
-				level: createSkillLevel(totalMonths, projectCount, monthsSinceLastUsed, locale),
-				keywords: [
-					formatSkillDuration(totalMonths, locale),
-					formatProjectCount(projectCount, locale),
-					formatLastUsedKeyword(lastUsedMonth, monthsSinceLastUsed, locale),
-				],
-				sortScore: createSortScore(totalMonths, projectCount, monthsSinceLastUsed),
-			};
-		})
+): ResumeSkill[] =>
+	createTechExperience(projects, locale, now)
 		.sort(
 			(left, right) =>
-				right.sortScore - left.sortScore ||
+				right.score - left.score ||
 				right.totalMonths - left.totalMonths ||
 				right.projectCount - left.projectCount ||
 				left.name.localeCompare(right.name),
 		)
-		.map(({ name, level, keywords }) => ({ name, level, keywords }));
-};
+		.map((entry) => ({
+			name: entry.name,
+			level: createSkillLevel(
+				entry.totalMonths,
+				entry.projectCount,
+				entry.monthsSinceLastUsed,
+				locale,
+			),
+			keywords: [
+				entry.label,
+				formatProjectCount(entry.projectCount, locale),
+				formatLastUsedKeyword(entry, locale),
+			],
+		}));
 
 export const resumeSkillsAreInSync = (
 	projects: ResumeProject[] = [],

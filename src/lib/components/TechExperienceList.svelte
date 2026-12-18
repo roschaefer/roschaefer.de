@@ -6,6 +6,7 @@ import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { markUsed } from "#lib/utils/mark-used.ts";
+import { formatProjectCount } from "#lib/utils/tech-experience.ts";
 
 type Entry = SiteContent["techExperience"][number];
 type SortKey = "name" | "totalMonths" | "projectCount" | "lastUsedMonth";
@@ -88,14 +89,6 @@ const sortDirectionLabel = $derived(
 	sortDir === "asc" ? t(m.tech_experience_sort_ascending) : t(m.tech_experience_sort_descending),
 );
 
-// On mobile the inline, comma-separated project list wrapped awkwardly next
-// to other fields - instead show just the count as a native <details> toggle
-// that reveals the full list on tap, no separate truncation logic needed.
-const projectCountLabel = (count: number): string =>
-	locale === "de"
-		? `${count} ${count === 1 ? "Projekt" : "Projekte"}`
-		: `${count} ${count === 1 ? "project" : "projects"}`;
-
 const toggleSort = (key: SortKey) => {
 	if (sortKey === key) {
 		sortDir = sortDir === "desc" ? "asc" : "desc";
@@ -162,7 +155,6 @@ markUsed(() => [
 	projectsLabel,
 	recencyLabel,
 	sortDirectionLabel,
-	projectCountLabel,
 	projectEntryId,
 ]);
 </script>
@@ -276,7 +268,7 @@ markUsed(() => [
 						</span>
 						<details class="hidden max-sm:block">
 							<summary class="cursor-pointer text-[var(--color-brand-text)] marker:text-[var(--color-brand-cyan)]">
-								{projectCountLabel(entry.projectCount)}
+								{formatProjectCount(entry.projectCount, locale)}
 							</summary>
 							<ul class="mt-2 list-none space-y-1 p-0 pl-1 text-sm">
 								{#each entry.projects as project}
