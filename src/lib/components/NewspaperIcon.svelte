@@ -1,13 +1,9 @@
 <script lang="ts">
-import { markUsed } from "#lib/utils/mark-used.ts";
-
 interface Props {
 	class?: string;
 }
 
 const { class: className = "h-4 w-4" }: Props = $props();
-
-markUsed(() => [className]);
 </script>
 
 <svg

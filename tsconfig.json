@@ -4,7 +4,9 @@
 		"allowJs": false,
 		"checkJs": false,
 		"types": ["$app/types", "node"],
-		"strict": true
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true
 	},
 	"exclude": ["node_modules", "integrations/goatcounter"],
 	"include": ["src", "scripts", "vite.config.ts", "playwright.config.ts", "tests"]

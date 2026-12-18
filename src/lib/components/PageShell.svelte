@@ -4,7 +4,6 @@ import type { Snippet } from "svelte";
 import ThemeToggle from "#lib/components/ThemeToggle.svelte";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 type FooterLink = {
 	href: string;
@@ -36,21 +35,6 @@ const {
 }: Props = $props();
 
 const otherLocale = $derived<Locale>(locale === "de" ? "en" : "de");
-
-markUsed(() => [
-	m,
-	locale,
-	homeHref,
-	homeLabel,
-	currentPath,
-	alternatePath,
-	footerLinks,
-	mainClass,
-	topNav,
-	children,
-	otherLocale,
-	ThemeToggle,
-]);
 </script>
 
 <div class="min-h-screen">

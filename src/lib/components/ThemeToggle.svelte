@@ -12,7 +12,6 @@ import {
 	THEME_STORAGE_KEY,
 	type ThemePreference,
 } from "#lib/theme.ts";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	label: string;
@@ -93,20 +92,6 @@ onMount(() => {
 		window.removeEventListener("storage", handleStorage);
 	};
 });
-
-markUsed(() => [
-	label,
-	systemLabel,
-	lightLabel,
-	darkLabel,
-	useSystem,
-	useLight,
-	useDark,
-	className,
-	options,
-	preference,
-	selectThemePreference,
-]);
 </script>
 
 <fieldset

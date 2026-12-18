@@ -12,7 +12,6 @@ import { printLinkLabel } from "#lib/data/short-links.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	content: SiteContent;
@@ -168,45 +167,6 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 	const end = entry.endDate ? formatYear(entry.endDate) : t(m.present);
 	return [start, end].filter(Boolean).join(" - ");
 };
-markUsed(() => [
-	projectsExpanded,
-	mentoringExpanded,
-	volunteeringExpanded,
-	technologiesExpanded,
-	siteImage,
-	siteName,
-	siteUrl,
-	printLinkLabel,
-	m,
-	primaryProfiles,
-	otherLocale,
-	t,
-	pageUrl,
-	ogLocale,
-	pdfPath,
-	pdfFilename,
-	pdfUrl,
-	atsPdfPath,
-	atsPdfFilename,
-	pdfDownloadLinkClass,
-	locationLabel,
-	legalLinks,
-	educationDateFormatter,
-	formatYear,
-	formatEducationPeriod,
-	PageShell,
-	ContactLinks,
-	NewspaperIcon,
-	ProjectsList,
-	TechExperienceList,
-	linkableProjectIds,
-	linkableSkillIds,
-	pressAnchorIds,
-	remainingMentoringProjectIds,
-	remainingVolunteeringProjectIds,
-	pressEntryId,
-	activeAnchorTargetId,
-]);
 </script>
 
 <svelte:head>
