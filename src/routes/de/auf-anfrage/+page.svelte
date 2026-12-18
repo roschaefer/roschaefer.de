@@ -5,4 +5,4 @@ import { markUsed } from "#lib/utils/mark-used.ts";
 markUsed(RedactedClientPage);
 </script>
 
-<RedactedClientPage locale="de" path="/de/auf-anfrage/" alternatePath="/en/on-request/" />
+<RedactedClientPage locale="de" />

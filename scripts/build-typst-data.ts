@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import de from "../.generated/resume.de.json" with { type: "json" };
 import en from "../.generated/resume.en.json" with { type: "json" };
 import source from "../.generated/resume-source.json" with { type: "json" };
+import { localeRoutes } from "../src/lib/config/locale-routes.ts";
 import { siteUrl } from "../src/lib/config/site.ts";
 import { printLinkLabel } from "../src/lib/data/short-links.ts";
 import type {
@@ -64,7 +65,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 			redactedClient: "Name auf Anfrage",
 			press: "Presse:",
 		},
-		redactedClientUrl: `${siteUrl}/de/auf-anfrage/`,
+		redactedClientUrl: `${siteUrl}${localeRoutes.de.redactedClient}`,
 	},
 	en: {
 		dateLocale: "en-US",
@@ -86,7 +87,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 			redactedClient: "Name on request",
 			press: "Press:",
 		},
-		redactedClientUrl: `${siteUrl}/en/on-request/`,
+		redactedClientUrl: `${siteUrl}${localeRoutes.en.redactedClient}`,
 	},
 };
 

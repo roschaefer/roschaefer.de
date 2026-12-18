@@ -5,4 +5,4 @@ import { markUsed } from "#lib/utils/mark-used.ts";
 markUsed(PrivacyPage);
 </script>
 
-<PrivacyPage locale="en" path="/en/privacy/" alternatePath="/de/datenschutz/" />
+<PrivacyPage locale="en" />
