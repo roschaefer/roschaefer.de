@@ -2,7 +2,8 @@
 import PrivacyPage from "#lib/components/PrivacyPage.svelte";
 import { markUsed } from "#lib/utils/mark-used.ts";
 
-markUsed(PrivacyPage);
+const { data } = $props();
+markUsed(() => [PrivacyPage, data]);
 </script>
 
-<PrivacyPage locale="en" path="/en/privacy/" alternatePath="/de/datenschutz/" />
+<PrivacyPage locale={data.locale} />

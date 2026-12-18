@@ -9,6 +9,7 @@ import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { markUsed } from "#lib/utils/mark-used.ts";
+import { redactedClient } from "#routes/[lang=lang]/[slug=redactedClient]/slugs.ts";
 
 interface Props {
 	featured:
@@ -40,7 +41,7 @@ let enhanced = $state(false);
 
 const collapses = $derived(remaining.length > 0);
 const isExpanded = $derived(!enhanced || expanded || !collapses);
-const redactedClientPath = $derived(locale === "de" ? "/de/auf-anfrage/" : "/en/on-request/");
+const redactedClientPath = $derived(redactedClient.path(locale));
 const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
 	message({}, { locale });
 type ProjectListEntry = Props["featured"][number] | Props["remaining"][number];
@@ -60,6 +61,7 @@ onMount(() => {
 });
 
 markUsed(() => [
+	redactedClient,
 	featured,
 	linkableSkillIds,
 	activeAnchorTargetId,

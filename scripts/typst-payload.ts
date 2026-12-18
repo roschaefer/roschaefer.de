@@ -1,3 +1,4 @@
+import { redactedClient } from "#routes/[lang=lang]/[slug=redactedClient]/slugs.ts";
 import { siteUrl } from "../src/lib/config/site.ts";
 import { printLinkLabel } from "../src/lib/data/short-links.ts";
 import type {
@@ -44,7 +45,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 			redactedClient: "Name auf Anfrage",
 			press: "Presse:",
 		},
-		redactedClientUrl: `${siteUrl}/de/auf-anfrage/`,
+		redactedClientUrl: `${siteUrl}${redactedClient.path("de")}`,
 	},
 	en: {
 		dateLocale: "en-US",
@@ -67,7 +68,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 			redactedClient: "Name on request",
 			press: "Press:",
 		},
-		redactedClientUrl: `${siteUrl}/en/on-request/`,
+		redactedClientUrl: `${siteUrl}${redactedClient.path("en")}`,
 	},
 };
 
