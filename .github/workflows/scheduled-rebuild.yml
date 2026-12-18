@@ -1,0 +1,18 @@
+name: Scheduled rebuild
+
+# The site is static, but the skills table, the durations and phrases like
+# "last used 3 months ago" are computed at build time. Rebuilding monthly
+# keeps them current when nothing else triggers a deploy.
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build hook
+        run: curl --fail --silent --show-error --request POST --data '{}' "$NETLIFY_BUILD_HOOK_URL"
+        env:
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
