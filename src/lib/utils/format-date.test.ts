@@ -16,4 +16,14 @@ describe("formatMonthYear", () => {
 	it("leaves values it cannot parse unchanged", () => {
 		expect(formatMonthYear("spring 2020", "en")).toBe("spring 2020");
 	});
+
+	it("leaves dates with an impossible month unchanged instead of throwing", () => {
+		expect(formatMonthYear("2024-13-01", "en")).toBe("2024-13-01");
+		expect(formatMonthYear("2024-00", "de")).toBe("2024-00");
+	});
+
+	it("does not invent a month for a year-only date", () => {
+		expect(formatMonthYear("2019", "en")).toBe("2019");
+		expect(formatMonthYear("2019", "de")).toBe("2019");
+	});
 });
