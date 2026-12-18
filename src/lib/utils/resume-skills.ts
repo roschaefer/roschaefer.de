@@ -121,10 +121,3 @@ export const createResumeSkills = (
 		)
 		.map(({ name, level, keywords }) => ({ name, level, keywords }));
 };
-
-export const resumeSkillsAreInSync = (
-	projects: ResumeProject[] = [],
-	skills: ResumeSkill[] = [],
-	locale: Locale,
-	now = new Date(),
-): boolean => JSON.stringify(skills) === JSON.stringify(createResumeSkills(projects, locale, now));
