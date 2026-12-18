@@ -2,6 +2,7 @@
 import { onMount, tick } from "svelte";
 import NewspaperIcon from "#lib/components/NewspaperIcon.svelte";
 import ProjectKeywordPills from "#lib/components/ProjectKeywordPills.svelte";
+import { localeRoutes } from "#lib/config/locale-routes.ts";
 import { pressEntryId, projectEntryId } from "#lib/data/resume.ts";
 import { printLinkLabel } from "#lib/data/short-links.ts";
 import type { Locale } from "#lib/i18n.ts";
@@ -39,7 +40,7 @@ let enhanced = $state(false);
 
 const collapses = $derived(remaining.length > 0);
 const isExpanded = $derived(!enhanced || expanded || !collapses);
-const redactedClientPath = $derived(locale === "de" ? "/de/auf-anfrage/" : "/en/on-request/");
+const redactedClientPath = $derived(localeRoutes[locale].redactedClient);
 const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
 	message({}, { locale });
 type ProjectListEntry = Props["featured"][number] | Props["remaining"][number];
