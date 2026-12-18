@@ -3,12 +3,14 @@
 #let lang = sys.inputs.at("lang", default: "de")
 #let data = json("content/" + lang + ".typ.json")
 
+#set document(title: data.basics.name + " – " + data.labels.documentTitle, author: data.basics.name)
+
 #set page(
   paper: "a4",
   margin: (top: 14mm, right: 15mm, bottom: 15mm, left: 15mm),
 )
 
-#set text(font: "Titillium", fallback: true, size: 9pt, fill: rgb("#12181f"))
+#set text(lang: lang, font: "Titillium", fallback: true, size: 9pt, fill: rgb("#12181f"))
 #set par(justify: false, leading: 0.62em)
 #show link: set text(fill: brand)
 
