@@ -14,13 +14,8 @@ import type {
 	ResumeProfile,
 	ResumeProject,
 } from "../src/lib/types/resume.ts";
-import {
-	createExperienceProjects,
-	createFeaturedEducation,
-	createFeaturedProjects,
-	getFeaturedConfig,
-	resolveFeaturedProjects,
-} from "../src/lib/utils/resume-featured.ts";
+import { getFeaturedConfig } from "../src/lib/utils/resume-featured.ts";
+import { selectResumeSections } from "../src/lib/utils/resume-sections.ts";
 import type { TechExperience } from "../src/lib/utils/tech-experience.ts";
 import { createTechExperience } from "../src/lib/utils/tech-experience.ts";
 
@@ -235,30 +230,12 @@ const featured = getFeaturedConfig(source.featured);
 
 for (const [locale, config] of Object.entries(localeConfigs) as [Locale, LocaleConfig][]) {
 	const resume = resumesByLocale[locale];
-	const projects = [...(resume.projects ?? [])]
-		.sort((left, right) => right.startDate.localeCompare(left.startDate))
-		.map((project) => toDisplayProject(project, config));
-	const experienceProjects = createExperienceProjects(projects);
-	const resolvedFeaturedProjects = resolveFeaturedProjects(
-		experienceProjects,
-		featured.projectIds,
-		experienceProjects.slice(0, 6),
+	const projects = (resume.projects ?? []).map((project) => toDisplayProject(project, config));
+	const sections = selectResumeSections(projects, resume.education ?? [], featured);
+	const techExperience: DisplayTechExperience[] = createTechExperience(
+		sections.sortedProjects,
+		locale,
 	);
-	const mentoringProjects = projects.filter((project) => project.type === "mentoring");
-	const resolvedMentoringProjects = resolveFeaturedProjects(
-		mentoringProjects,
-		featured.mentoringIds,
-	);
-	const volunteeringProjects = projects.filter((project) => project.type === "volunteering");
-	const resolvedVolunteeringProjects = resolveFeaturedProjects(
-		volunteeringProjects,
-		featured.volunteeringIds,
-	);
-	const featuredTalks = createFeaturedProjects(projects, featured.talkIds).filter(
-		(project) => project.type === "presentation",
-	);
-	const featuredEducation = createFeaturedEducation(resume.education ?? [], featured.educationIds);
-	const techExperience: DisplayTechExperience[] = createTechExperience(projects, locale);
 	const techExperienceByRecency = sortByRecency(techExperience);
 	const curatedTechExperience = techExperienceByRecency.slice(0, 15);
 
@@ -285,33 +262,30 @@ for (const [locale, config] of Object.entries(localeConfigs) as [Locale, LocaleC
 			name: language.language,
 			fluency: language.fluency,
 		})),
-		education: (featuredEducation.length > 0 ? featuredEducation : (resume.education ?? [])).map(
-			(entry) => createEducationEntry(entry, locale, config),
+		education: sections.featuredEducation.map((entry) =>
+			createEducationEntry(entry, locale, config),
 		),
 		educationFull: (resume.education ?? []).map((entry) =>
 			createEducationEntry(entry, locale, config),
 		),
 		awards: (resume.awards ?? []).slice(0, 4).map((entry) => createAwardEntry(entry, locale)),
-		experience: resolvedFeaturedProjects.map((project) =>
+		experience: sections.featuredExperience.map((project) =>
 			createProjectEntry(project, locale, config),
 		),
-		experienceFull: experienceProjects.map((project) =>
+		experienceFull: sections.experience.map((project) =>
 			createProjectEntry(project, locale, config),
 		),
-		mentoring: resolvedMentoringProjects.map((project) =>
+		mentoring: sections.featuredMentoring.map((project) =>
 			createProjectEntry(project, locale, config),
 		),
-		mentoringFull: mentoringProjects.map((project) => createProjectEntry(project, locale, config)),
-		volunteering: resolvedVolunteeringProjects.map((project) =>
+		mentoringFull: sections.mentoring.map((project) => createProjectEntry(project, locale, config)),
+		volunteering: sections.featuredVolunteering.map((project) =>
 			createProjectEntry(project, locale, config),
 		),
-		volunteeringFull: volunteeringProjects.map((project) =>
+		volunteeringFull: sections.volunteering.map((project) =>
 			createProjectEntry(project, locale, config),
 		),
-		talks: (featuredTalks.length > 0
-			? featuredTalks.slice(0, 3)
-			: projects.filter((project) => project.type === "presentation").slice(0, 3)
-		).map((project) => createTalkEntry(project, locale)),
+		talks: sections.talks.slice(0, 3).map((project) => createTalkEntry(project, locale)),
 	};
 
 	await fs.writeFile(
