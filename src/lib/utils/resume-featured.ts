@@ -24,9 +24,6 @@ export const createFeaturedProjects = <T extends ResumeProject>(
 	);
 };
 
-export const createExperienceProjects = <T extends ResumeProject>(projects: T[] = []): T[] =>
-	projects.filter((project) => project.type === "experience");
-
 /**
  * Picks the featured subset of `projects` by id, falling back to `fallback`
  * (the full list by default) when no featured ids resolve to a project.
