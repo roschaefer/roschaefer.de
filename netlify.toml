@@ -88,6 +88,27 @@ to = "https://www.youtube.com/watch?v=oWNqLev23AQ&list=PL1CiawkXA01NeLHG2QNHmtAC
 status = 302
 force = true
 
+# The old unlocalized legal URLs also have meta-refresh pages under
+# src/routes, as a fallback outside Netlify. A real 301 tells search
+# engines and link checkers that the move is permanent.
+[[redirects]]
+from = "/impressum"
+to = "/de/impressum/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/datenschutz"
+to = "/de/datenschutz/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/auf-anfrage"
+to = "/de/auf-anfrage/"
+status = 301
+force = true
+
 [[edge_functions]]
 function = "locale-redirect"
 path = "/"
