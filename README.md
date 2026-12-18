@@ -122,7 +122,7 @@ The repo currently checks:
 - tech-experience derivation
 - locale preference parsing
 - localized resume parity
-- short-link parity between `src/lib/data/short-links.ts` and `netlify.toml`
+- short-link labels and the generated Netlify redirects
 
 ## Deployment
 
@@ -137,7 +137,7 @@ Important deployment behavior:
 
 - `/` redirects to `/de` or `/en` via a Netlify edge function based on `Accept-Language`
 - `/resume.json` redirects to `/de/resume.json` or `/en/resume.json`
-- human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `netlify.toml`
+- human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `src/lib/data/short-links.ts` and generated into `build/_redirects`
 
 ## PDF Build And Deploy
 

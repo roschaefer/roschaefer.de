@@ -26,3 +26,7 @@ export const printLinkLabel = (href: string): string => {
 	const alias = shortLinks[href];
 	return alias ? `${shortLinkDomain}${alias}` : href;
 };
+
+/** Netlify `_redirects` rules for every short link: temporary, and forced over static files. */
+export const shortLinkRedirects = (): string =>
+	shortLinkEntries.map(([targetUrl, alias]) => `${alias} ${targetUrl} 302!\n`).join("");
