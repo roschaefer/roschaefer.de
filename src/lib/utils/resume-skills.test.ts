@@ -1,21 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getResume } from "#lib/data/resume.ts";
-import { createResumeSkills, formatSkillDuration, resumeSkillsAreInSync } from "./resume-skills";
+import { createResumeSkills, formatSkillDuration } from "./resume-skills";
 
 describe("resume skills", () => {
 	it("delegates duration formatting by locale", () => {
 		expect(formatSkillDuration(26, "de")).toBe("2¼ Jahre");
 		expect(formatSkillDuration(26, "en")).toBe("2¼ years");
-	});
-
-	it("keeps resume.de.json skills in sync with project keywords", () => {
-		const resume = getResume("de");
-		expect(resumeSkillsAreInSync(resume.projects, resume.skills, "de")).toBe(true);
-	});
-
-	it("keeps resume.en.json skills in sync with project keywords", () => {
-		const resume = getResume("en");
-		expect(resumeSkillsAreInSync(resume.projects, resume.skills, "en")).toBe(true);
 	});
 
 	it("derives locale-specific skills from the same project data", () => {

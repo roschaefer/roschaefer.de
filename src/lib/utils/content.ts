@@ -41,10 +41,9 @@ export const createSiteContent = (locale: Locale) => {
 		experienceProjects.slice(0, 6),
 	);
 	const remainingProjects = createRemainingProjects(experienceProjects, resolvedFeaturedProjects);
-	const featuredTalks =
-		createFeaturedProjects(sortedProjects, featured.talkIds).filter(
-			(project) => project.type === "presentation",
-		) || [];
+	const featuredTalks = createFeaturedProjects(sortedProjects, featured.talkIds).filter(
+		(project) => project.type === "presentation",
+	);
 	const techExperience = createTechExperience(projects, locale);
 	// TechExperienceList defaults to sorting by recency (see its sortKey
 	// initial state), not the score order createTechExperience returns - the
