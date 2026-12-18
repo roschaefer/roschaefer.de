@@ -1,4 +1,5 @@
 import type { Resume } from "../types/resume";
+import { resumeEntryId } from "./resume-entry-id.ts";
 
 type ResumeEntryIdentity = {
 	id?: string;
@@ -22,30 +23,6 @@ type ResumePointDatedEntry = ResumeEntryIdentity & {
 };
 
 export type ResumeDatedEntry = ResumeRangeDatedEntry | ResumePointDatedEntry;
-
-const resumeEntryId = (entry: { id?: string; name?: string; url?: string }): string => {
-	if (entry.id) {
-		return entry.id;
-	}
-
-	if (entry.url) {
-		try {
-			const url = new URL(entry.url);
-			const path = `${url.hostname}${url.pathname}${url.search}`;
-			return path
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/^-+|-+$/g, "");
-		} catch {
-			// Fall back to the title-based key below.
-		}
-	}
-
-	return (entry.name ?? "entry")
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "");
-};
 
 const isRangeDatedEntry = (entry: ResumeDatedEntry): entry is ResumeRangeDatedEntry =>
 	"startDate" in entry || "endDate" in entry;
