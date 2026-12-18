@@ -85,90 +85,54 @@ const assertDatedEntriesHaveRequiredDates = (value: unknown, path: string[] = []
 	}
 };
 
-const assertFeaturedReferencesAreValid = (value: Record<string, unknown>) => {
-	const projects = Array.isArray(value.projects) ? value.projects : [];
-	const projectIds = projects
+const entryIds = (entries: unknown, section: string): string[] => {
+	const ids = (Array.isArray(entries) ? entries : [])
 		.map((entry) => (isPlainObject(entry) && typeof entry.id === "string" ? entry.id : null))
 		.filter((entry): entry is string => entry !== null);
 
-	if (projectIds.length !== new Set(projectIds).size) {
-		throw new Error("Project ids in resume.i18n.json must be unique.");
+	if (ids.length !== new Set(ids).size) {
+		throw new Error(`${section} ids in resume.i18n.json must be unique.`);
 	}
+
+	return ids;
+};
+
+const featuredReferences = [
+	{ key: "projectIds", section: "project" },
+	{ key: "talkIds", section: "project" },
+	{ key: "mentoringIds", section: "project" },
+	{ key: "volunteeringIds", section: "project" },
+	{ key: "educationIds", section: "education" },
+] as const;
+
+const assertFeaturedReferencesAreValid = (value: Record<string, unknown>) => {
+	const idsBySection = {
+		project: entryIds(value.projects, "Project"),
+		education: entryIds(value.education, "Education"),
+	};
 
 	const featured = isPlainObject(value.featured) ? value.featured : null;
 	if (!featured) {
 		return;
 	}
 
-	if ("projectIds" in featured) {
-		if (
-			!Array.isArray(featured.projectIds) ||
-			featured.projectIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.projectIds must be an array of strings.");
+	for (const { key, section } of featuredReferences) {
+		if (!(key in featured)) {
+			continue;
 		}
 
-		if (featured.projectIds.length !== new Set(featured.projectIds).size) {
-			throw new Error("featured.projectIds must not contain duplicates.");
+		const ids = featured[key];
+		if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
+			throw new Error(`featured.${key} must be an array of strings.`);
 		}
 
-		for (const id of featured.projectIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.projectIds references unknown project id "${id}".`);
-			}
-		}
-	}
-
-	if ("talkIds" in featured) {
-		if (!Array.isArray(featured.talkIds) || featured.talkIds.some((id) => typeof id !== "string")) {
-			throw new Error("featured.talkIds must be an array of strings.");
+		if (ids.length !== new Set(ids).size) {
+			throw new Error(`featured.${key} must not contain duplicates.`);
 		}
 
-		if (featured.talkIds.length !== new Set(featured.talkIds).size) {
-			throw new Error("featured.talkIds must not contain duplicates.");
-		}
-
-		for (const id of featured.talkIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.talkIds references unknown project id "${id}".`);
-			}
-		}
-	}
-
-	if ("mentoringIds" in featured) {
-		if (
-			!Array.isArray(featured.mentoringIds) ||
-			featured.mentoringIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.mentoringIds must be an array of strings.");
-		}
-
-		if (featured.mentoringIds.length !== new Set(featured.mentoringIds).size) {
-			throw new Error("featured.mentoringIds must not contain duplicates.");
-		}
-
-		for (const id of featured.mentoringIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.mentoringIds references unknown project id "${id}".`);
-			}
-		}
-	}
-
-	if ("volunteeringIds" in featured) {
-		if (
-			!Array.isArray(featured.volunteeringIds) ||
-			featured.volunteeringIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.volunteeringIds must be an array of strings.");
-		}
-
-		if (featured.volunteeringIds.length !== new Set(featured.volunteeringIds).size) {
-			throw new Error("featured.volunteeringIds must not contain duplicates.");
-		}
-
-		for (const id of featured.volunteeringIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.volunteeringIds references unknown project id "${id}".`);
+		for (const id of ids) {
+			if (!idsBySection[section].includes(id)) {
+				throw new Error(`featured.${key} references unknown ${section} id "${id}".`);
 			}
 		}
 	}
@@ -230,11 +194,11 @@ const assertStructuredLinks = (value: unknown, path: string[] = []) => {
 	}
 };
 
-export const validateResumeParity = () => {
-	assertNoGeneratedFieldsInSource(source);
-	assertValidLocalizedNodes(source);
-	assertDatedEntriesHaveRequiredDates(source);
-	assertFeaturedReferencesAreValid(source);
-	assertProjectTypesAreValid(source);
-	assertStructuredLinks(source);
+export const validateResumeParity = (resume: Record<string, unknown> = source) => {
+	assertNoGeneratedFieldsInSource(resume);
+	assertValidLocalizedNodes(resume);
+	assertDatedEntriesHaveRequiredDates(resume);
+	assertFeaturedReferencesAreValid(resume);
+	assertProjectTypesAreValid(resume);
+	assertStructuredLinks(resume);
 };
