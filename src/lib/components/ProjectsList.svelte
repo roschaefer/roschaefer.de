@@ -7,6 +7,7 @@ import { printLinkLabel } from "#lib/data/short-links.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
+import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
@@ -72,6 +73,7 @@ markUsed(() => [
 	NewspaperIcon,
 	pressEntryId,
 	printLinkLabel,
+	formatMonthYear,
 	m,
 ]);
 </script>
@@ -133,9 +135,9 @@ markUsed(() => [
 				{/if}
 			</p>
 			<p class="text-sm text-[var(--color-brand-muted)]">
-				{project.startDate}
+				<time datetime={project.startDate}>{formatMonthYear(project.startDate, locale)}</time>
 				{#if project.endDate}
-					- {project.endDate}
+					- <time datetime={project.endDate}>{formatMonthYear(project.endDate, locale)}</time>
 				{:else}
 					- {t(m.present)}
 				{/if}
