@@ -281,7 +281,6 @@ markUsed(() => [
 				<h1
 					id="intro-title"
 					class="hero-heading theme-heading max-w-4xl max-[23rem]:text-5xl"
-					lang={locale}
 					aria-label={`${t(m.hero_heading_line_1)} ${t(m.hero_heading_line_2)} ${t(m.hero_heading_line_3)} ${t(m.hero_heading_line_4)}`}
 				>
 					<span aria-hidden="true">
