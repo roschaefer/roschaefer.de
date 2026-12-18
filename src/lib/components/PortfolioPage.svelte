@@ -3,6 +3,7 @@ import { onMount, tick } from "svelte";
 import ContactLinks from "#lib/components/ContactLinks.svelte";
 import NewspaperIcon from "#lib/components/NewspaperIcon.svelte";
 import PageShell from "#lib/components/PageShell.svelte";
+import PortfolioSection from "#lib/components/PortfolioSection.svelte";
 import ProjectsList from "#lib/components/ProjectsList.svelte";
 import TechExperienceList from "#lib/components/TechExperienceList.svelte";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
@@ -195,6 +196,7 @@ markUsed(() => [
 	formatYear,
 	formatEducationPeriod,
 	PageShell,
+	PortfolioSection,
 	ContactLinks,
 	NewspaperIcon,
 	ProjectsList,
@@ -434,19 +436,12 @@ markUsed(() => [
 			</aside>
 		</section>
 
-		<section
-			aria-labelledby="experience-title"
+		<PortfolioSection
 			id="experience"
-			class="space-y-8"
+			eyebrow={t(m.tech_experience_eyebrow)}
+			title={t(m.tech_experience_title)}
+			intro={t(m.tech_experience_intro)}
 		>
-			<div class="space-y-3">
-				<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-					{t(m.tech_experience_eyebrow)}
-				</p>
-				<h2 id="experience-title" class="theme-heading">{t(m.tech_experience_title)}</h2>
-				<p>{t(m.tech_experience_intro)}</p>
-			</div>
-
 			<TechExperienceList
 				featured={content.techExperience}
 				remaining={content.remainingTechExperience}
@@ -455,20 +450,13 @@ markUsed(() => [
 				{activeAnchorTargetId}
 				bind:expanded={technologiesExpanded}
 			/>
-		</section>
+		</PortfolioSection>
 
-		<section
-			aria-labelledby="projects-title"
+		<PortfolioSection
 			id="projects"
-			class="space-y-8"
+			eyebrow={t(m.selected_work_eyebrow)}
+			title={t(m.selected_work_title)}
 		>
-			<div class="space-y-3">
-				<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-					{t(m.selected_work_eyebrow)}
-				</p>
-				<h2 id="projects-title" class="theme-heading">{t(m.selected_work_title)}</h2>
-			</div>
-
 			<ProjectsList
 				featured={content.featuredProjects}
 				remaining={content.remainingProjects}
@@ -477,22 +465,15 @@ markUsed(() => [
 				{activeAnchorTargetId}
 				bind:expanded={projectsExpanded}
 			/>
-		</section>
+		</PortfolioSection>
 
 		{#if content.mentoringProjects.length > 0}
-			<section
-				aria-labelledby="mentoring-title"
+			<PortfolioSection
 				id="mentoring"
-				class="space-y-8"
+				eyebrow={t(m.mentoring_eyebrow)}
+				title={t(m.mentoring_title)}
+				intro={t(m.mentoring_intro)}
 			>
-				<div class="space-y-3">
-					<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-						{t(m.mentoring_eyebrow)}
-					</p>
-					<h2 id="mentoring-title" class="theme-heading">{t(m.mentoring_title)}</h2>
-					<p>{t(m.mentoring_intro)}</p>
-				</div>
-
 				<ProjectsList
 					featured={content.mentoringProjects}
 					remaining={content.remainingMentoringProjects}
@@ -502,23 +483,16 @@ markUsed(() => [
 					showAllLabel={t(m.show_all_mentoring)}
 					bind:expanded={mentoringExpanded}
 				/>
-			</section>
+			</PortfolioSection>
 		{/if}
 
 		{#if content.volunteeringProjects.length > 0}
-			<section
-				aria-labelledby="volunteering-title"
+			<PortfolioSection
 				id="volunteering"
-				class="space-y-8"
+				eyebrow={t(m.volunteering_eyebrow)}
+				title={t(m.volunteering_title)}
+				intro={t(m.volunteering_intro)}
 			>
-				<div class="space-y-3">
-					<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-						{t(m.volunteering_eyebrow)}
-					</p>
-					<h2 id="volunteering-title" class="theme-heading">{t(m.volunteering_title)}</h2>
-					<p>{t(m.volunteering_intro)}</p>
-				</div>
-
 				<ProjectsList
 					featured={content.volunteeringProjects}
 					remaining={content.remainingVolunteeringProjects}
@@ -528,22 +502,15 @@ markUsed(() => [
 					showAllLabel={t(m.show_all_volunteering)}
 					bind:expanded={volunteeringExpanded}
 				/>
-			</section>
+			</PortfolioSection>
 		{/if}
 
-		<section
-			aria-labelledby="talks-title"
+		<PortfolioSection
 			id="talks"
-			class="space-y-8"
+			eyebrow={t(m.speaking_eyebrow)}
+			title={t(m.talks_title)}
+			intro={t(m.talks_intro)}
 		>
-			<div class="space-y-3">
-				<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-					{t(m.speaking_eyebrow)}
-				</p>
-				<h2 id="talks-title" class="theme-heading">{t(m.talks_title)}</h2>
-				<p>{t(m.talks_intro)}</p>
-			</div>
-
 			<ul class="grid list-none gap-4 p-0 lg:grid-cols-2">
 				{#each content.talks.slice(0, 6) as talk}
 					{@const pressLinks = (talk.links ?? []).filter((link) => link.kind === "press")}
@@ -575,22 +542,15 @@ markUsed(() => [
 					</li>
 				{/each}
 			</ul>
-		</section>
+		</PortfolioSection>
 
 		{#if content.education.length > 0}
-			<section
-				aria-labelledby="education-title"
+			<PortfolioSection
 				id="education"
-				class="space-y-8"
+				eyebrow={t(m.education_eyebrow)}
+				title={t(m.education_title)}
+				intro={t(m.education_intro)}
 			>
-				<div class="space-y-3">
-					<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-						{t(m.education_eyebrow)}
-					</p>
-					<h2 id="education-title" class="theme-heading">{t(m.education_title)}</h2>
-					<p>{t(m.education_intro)}</p>
-				</div>
-
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.education as education}
 						<li>
@@ -631,23 +591,16 @@ markUsed(() => [
 						</li>
 					{/each}
 				</ol>
-			</section>
+			</PortfolioSection>
 		{/if}
 
 		{#if content.awards.length > 0}
-			<section
-				aria-labelledby="awards-title"
+			<PortfolioSection
 				id="awards"
-				class="space-y-8"
+				eyebrow={t(m.awards_eyebrow)}
+				title={t(m.awards_title)}
+				intro={t(m.awards_intro)}
 			>
-				<div class="space-y-3">
-					<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-						{t(m.awards_eyebrow)}
-					</p>
-					<h2 id="awards-title" class="theme-heading">{t(m.awards_title)}</h2>
-					<p>{t(m.awards_intro)}</p>
-				</div>
-
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.awards as award}
 						<li>
@@ -676,23 +629,16 @@ markUsed(() => [
 						</li>
 					{/each}
 				</ol>
-			</section>
+			</PortfolioSection>
 		{/if}
 
 		{#if content.press.length > 0}
-			<section
-				aria-labelledby="press-title"
+			<PortfolioSection
 				id="press"
-				class="space-y-8"
+				eyebrow={t(m.press_eyebrow)}
+				title={t(m.press_title)}
+				intro={t(m.press_intro)}
 			>
-				<div class="space-y-3">
-					<p class="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--color-brand-cyan)]">
-						{t(m.press_eyebrow)}
-					</p>
-					<h2 id="press-title" class="theme-heading">{t(m.press_title)}</h2>
-					<p>{t(m.press_intro)}</p>
-				</div>
-
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.press as feature}
 						<li class="flex">
@@ -735,7 +681,7 @@ markUsed(() => [
 						</li>
 					{/each}
 				</ol>
-			</section>
+			</PortfolioSection>
 		{/if}
 
 		<section id="contact" aria-labelledby="contact-title" class="border-t border-[var(--color-brand-line)] pt-10">
