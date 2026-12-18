@@ -12,7 +12,7 @@ export default defineConfig({
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
-			prerender: { handleHttpError: "warn" },
+			prerender: { handleHttpError: "fail" },
 		}),
 	],
 	server: { fs: { allow: [workspaceRoot] } },

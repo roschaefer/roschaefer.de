@@ -37,5 +37,17 @@
 			"!**/static/en/robert-schaefer-resume.en.pdf",
 			"!**/integrations/goatcounter"
 		]
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["src/app.html"],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"useValidLang": "off"
+					}
+				}
+			}
+		}
+	]
 }
