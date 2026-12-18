@@ -4,7 +4,6 @@ import PageShell from "#lib/components/PageShell.svelte";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	locale: Locale;
@@ -17,18 +16,6 @@ const pageUrl = $derived(`${siteUrl}${path}`);
 const alternateUrl = $derived(`${siteUrl}${alternatePath}`);
 const ogLocale = $derived(locale === "de" ? "de_DE" : "en_US");
 const imprintPath = $derived(locale === "de" ? "/de/impressum/" : "/en/imprint/");
-markUsed(() => [
-	siteImage,
-	siteName,
-	siteUrl,
-	m,
-	pageUrl,
-	alternateUrl,
-	ogLocale,
-	imprintPath,
-	PageShell,
-	ContactLinks,
-]);
 </script>
 
 <svelte:head>

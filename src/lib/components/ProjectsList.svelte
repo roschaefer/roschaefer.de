@@ -7,7 +7,6 @@ import { printLinkLabel } from "#lib/data/short-links.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
-import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	featured:
@@ -57,23 +56,6 @@ const expand = async () => {
 onMount(() => {
 	enhanced = true;
 });
-
-markUsed(() => [
-	featured,
-	linkableSkillIds,
-	activeAnchorTargetId,
-	isExpanded,
-	redactedClientPath,
-	t,
-	projectKeywordListId,
-	expand,
-	showAllLabel,
-	ProjectKeywordPills,
-	NewspaperIcon,
-	pressEntryId,
-	printLinkLabel,
-	m,
-]);
 </script>
 
 <div class="grid gap-6 lg:grid-cols-2">
