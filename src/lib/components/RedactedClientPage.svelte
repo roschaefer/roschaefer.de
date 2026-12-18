@@ -1,6 +1,7 @@
 <script lang="ts">
 import ContactLinks from "#lib/components/ContactLinks.svelte";
 import PageShell from "#lib/components/PageShell.svelte";
+import { localeRoutes, openGraphLocales, otherLocale } from "#lib/config/locale-routes.ts";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
@@ -8,16 +9,16 @@ import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
 	locale: Locale;
-	path: string;
-	alternatePath: string;
 }
 
-const { locale, path, alternatePath }: Props = $props();
+const { locale }: Props = $props();
+const path = $derived(localeRoutes[locale].redactedClient);
+const alternatePath = $derived(localeRoutes[otherLocale(locale)].redactedClient);
 const pageUrl = $derived(`${siteUrl}${path}`);
 const alternateUrl = $derived(`${siteUrl}${alternatePath}`);
-const ogLocale = $derived(locale === "de" ? "de_DE" : "en_US");
-const imprintPath = $derived(locale === "de" ? "/de/impressum/" : "/en/imprint/");
-const privacyPath = $derived(locale === "de" ? "/de/datenschutz/" : "/en/privacy/");
+const ogLocale = $derived(openGraphLocales[locale]);
+const imprintPath = $derived(localeRoutes[locale].imprint);
+const privacyPath = $derived(localeRoutes[locale].privacy);
 markUsed(() => [
 	siteImage,
 	siteName,
@@ -39,7 +40,7 @@ markUsed(() => [
 	<meta name="robots" content="noindex" />
 	<link rel="canonical" href={pageUrl} />
 	<link rel="alternate" hreflang={locale} href={pageUrl} />
-	<link rel="alternate" hreflang={locale === "de" ? "en" : "de"} href={alternateUrl} />
+	<link rel="alternate" hreflang={otherLocale(locale)} href={alternateUrl} />
 	<meta property="og:site_name" content={siteName} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={m.redacted_page_title({}, { locale })} />
