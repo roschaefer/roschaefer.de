@@ -31,12 +31,22 @@ const payload = (projects: ResumeProject[], locale: "de" | "en" = "en") =>
 
 describe("createTypstPayload", () => {
 	it("links redacted clients to the on-request page instead of any project url", () => {
-		const [entry] = payload([
-			project({ name: "Newsroom dialog", entity: "ta***bH", redacted: true }),
-		]).experience;
+		const result = payload([
+			project({
+				name: "Newsroom dialog",
+				entity: "ta***bH",
+				redacted: true,
+				url: "https://github.com/roschaefer",
+				keywords: ["Svelte"],
+			}),
+		]);
 
-		expect(entry).toMatchObject({
+		expect(result.experience[0]).toMatchObject({
 			entity: "ta***bH",
+			url: "https://roschaefer.de/en/on-request/",
+			printLabel: null,
+		});
+		expect(result.technologies[0].projects[0]).toMatchObject({
 			url: "https://roschaefer.de/en/on-request/",
 			printLabel: null,
 		});

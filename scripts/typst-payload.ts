@@ -128,6 +128,7 @@ const projectRole = (project: ResumeProject): string => project.roles?.join(", "
 type DisplayProject = Omit<ResumeProject, "entity"> & {
 	entity: string;
 	linkUrl: string | null;
+	printLabel: string | null;
 };
 
 type DisplayTechExperience = TechExperience<DisplayProject>;
@@ -142,6 +143,7 @@ const toDisplayProject = (project: ResumeProject, config: LocaleConfig): Display
 	// indirectly, e.g. a demo video) is encrypted alongside the entity, so a
 	// redacted project never has its own url to show here.
 	linkUrl: project.redacted ? config.redactedClientUrl : (project.url ?? null),
+	printLabel: !project.redacted && project.url ? printLinkLabel(project.url) : null,
 });
 
 const createLinkEntries = (links: ResumeLink[] = [], kind?: string) =>
@@ -161,7 +163,7 @@ const createProjectEntry = (project: DisplayProject, locale: Locale, config: Loc
 	description: stripMarkdownLinks(project.description ?? ""),
 	keywords: (project.keywords ?? []).slice(0, 6),
 	url: project.linkUrl,
-	printLabel: project.url ? printLinkLabel(project.url) : null,
+	printLabel: project.printLabel,
 	pressLinks: createLinkEntries(project.links, "press"),
 });
 
@@ -169,8 +171,8 @@ const createTalkEntry = (project: DisplayProject, locale: Locale) => ({
 	name: project.name,
 	entity: project.entity,
 	period: formatDate(project.startDate, locale),
-	url: project.url ?? null,
-	printLabel: project.url ? printLinkLabel(project.url) : null,
+	url: project.linkUrl,
+	printLabel: project.printLabel,
 });
 
 const createEducationEntry = (entry: ResumeEducation, locale: Locale, config: LocaleConfig) => ({
@@ -209,7 +211,7 @@ const createTechnologyEntry = (entry: DisplayTechExperience) => ({
 		name: project.name,
 		entity: project.entity,
 		url: project.linkUrl,
-		printLabel: project.url ? printLinkLabel(project.url) : null,
+		printLabel: project.printLabel,
 	})),
 });
 
