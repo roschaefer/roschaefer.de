@@ -1,30 +1,19 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { shortLinks } from "#lib/data/short-links.ts";
+import { printLinkLabel, shortLinkRedirects, shortLinks } from "#lib/data/short-links.ts";
 
-const netlifyToml = readFileSync(resolve(process.cwd(), "netlify.toml"), "utf8");
+describe("short links", () => {
+	it("prints a short link instead of the long target url", () => {
+		expect(printLinkLabel("https://github.com/roschaefer")).toBe("roschaefer.de/github");
+		expect(printLinkLabel("https://example.org/talk")).toBe("https://example.org/talk");
+	});
 
-const redirectBlocks = netlifyToml
-	.split("[[redirects]]")
-	.slice(1)
-	.map((block: string) => {
-		const from = block.match(/from = "([^"]+)"/)?.[1];
-		const to = block.match(/to = "([^"]+)"/)?.[1];
+	it("generates one forced temporary redirect per short link", () => {
+		const rules = shortLinkRedirects().trimEnd().split("\n");
 
-		return { from, to };
-	})
-	.filter((entry: { from?: string; to?: string }): entry is { from: string; to: string } =>
-		Boolean(entry.from && entry.to),
-	);
-
-describe("short link redirects", () => {
-	it("keeps all configured short links in netlify.toml", () => {
-		const redirects = new Map(redirectBlocks.map((entry) => [entry.from, entry.to]));
-
-		for (const [targetUrl, alias] of Object.entries(shortLinks)) {
-			expect(redirects.get(alias), `missing redirect for ${alias}`).toBe(targetUrl);
-		}
+		expect(rules).toHaveLength(Object.keys(shortLinks).length);
+		expect(rules).toContain(
+			"/oss-contributors-35c3 https://media.ccc.de/v/35c3-9568-lightning_talks_day_4#t=1147 302!",
+		);
 	});
 });
