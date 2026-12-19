@@ -72,7 +72,11 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 const formatters = Object.fromEntries(
 	Object.entries(localeConfigs).map(([locale, config]) => [
 		locale,
-		new Intl.DateTimeFormat(config.dateLocale, { month: "short", year: "numeric" }),
+		new Intl.DateTimeFormat(config.dateLocale, {
+			month: "short",
+			year: "numeric",
+			timeZone: "UTC",
+		}),
 	]),
 );
 
