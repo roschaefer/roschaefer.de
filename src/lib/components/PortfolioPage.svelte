@@ -12,6 +12,7 @@ import { printLinkLabel } from "#lib/data/short-links.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
+import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { markUsed } from "#lib/utils/mark-used.ts";
 
 interface Props {
@@ -193,6 +194,7 @@ markUsed(() => [
 	legalLinks,
 	educationDateFormatter,
 	formatYear,
+	formatMonthYear,
 	formatEducationPeriod,
 	PageShell,
 	ContactLinks,
@@ -559,7 +561,7 @@ markUsed(() => [
 							</h3>
 							<p class="mt-2 text-sm text-[var(--color-brand-text)]">{talk.name}</p>
 							<p class="mt-2 text-sm text-[var(--color-brand-muted)]">
-								{talk.startDate}
+								<time datetime={talk.startDate}>{formatMonthYear(talk.startDate, locale)}</time>
 							</p>
 							{#if pressLinks.length}
 								<a
