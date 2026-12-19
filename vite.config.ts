@@ -16,5 +16,5 @@ export default defineConfig({
 		}),
 	],
 	server: { fs: { allow: [workspaceRoot] } },
-	test: { include: ["src/**/*.{test,spec}.{ts,js}"] },
+	test: { include: ["src/**/*.{test,spec}.{ts,js}", "scripts/**/*.test.ts"] },
 });
