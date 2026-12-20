@@ -122,7 +122,7 @@ The repo currently checks:
 - tech-experience derivation
 - locale preference parsing
 - localized resume parity
-- short-link parity between `src/lib/data/short-links.ts` and `netlify.toml`
+- short-link labels and the generated Netlify redirects
 
 ## Deployment
 
@@ -137,14 +137,14 @@ Important deployment behavior:
 
 - `/` redirects to `/de` or `/en` via a Netlify edge function based on `Accept-Language`
 - `/resume.json` redirects to `/de/resume.json` or `/en/resume.json`
-- human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `netlify.toml`
+- human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `src/lib/data/short-links.ts` and generated into `build/_redirects`
 
 ## PDF Build And Deploy
 
 - Netlify builds the site, including the PDFs, from its own repository checkout.
 - `Typst` is not part of Netlify's build image, so `scripts/netlify-build.sh` installs it with mise first. It does that only on Netlify's build servers (`NETLIFY=true`); local builds, e.g. with `netlify deploy`, need Typst on `PATH` already. `mise.toml` sets it to `latest`, so every build uses its newest release.
 - Builds need no secrets: they use the redacted client names committed in `resume.i18n.json` (see "Redacted Clients" in `AGENTS.md`).
-- Vendored `ttf` or `otf` fonts under `typst/fonts/` are required for the PDF build. See [`typst/README.md`](/home/robert/Development/schaefer-development/roschaefer.de/typst/README.md).
+- Vendored `ttf` or `otf` fonts under `typst/fonts/` are required for the PDF build. See [`typst/README.md`](typst/README.md).
 
 ## SEO / Social Metadata
 

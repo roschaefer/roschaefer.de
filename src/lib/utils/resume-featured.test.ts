@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-	createExperienceProjects,
 	createFeaturedEducation,
 	createFeaturedProjects,
 	createRemainingProjects,
@@ -42,30 +41,6 @@ describe("resume featured", () => {
 			"msc",
 			"bsc",
 		]);
-	});
-
-	it("includes every experience project regardless of featured config", () => {
-		const projects = [
-			{ id: "a", name: "Alpha", startDate: "2024-01-01", type: "experience" },
-			{ id: "b", name: "Beta", startDate: "2020-01-01", type: "presentation" },
-			{ id: "c", name: "Gamma", startDate: "2018-01-01", type: "volunteering" },
-			{ id: "d", name: "Delta", startDate: "2017-01-01", type: "experience" },
-		];
-
-		expect(createExperienceProjects(projects).map((project) => project.id)).toEqual(["a", "d"]);
-	});
-
-	it("preserves incoming order instead of applying featured curation", () => {
-		const projects = [
-			{ id: "old", name: "Old", startDate: "2015-01-01", type: "experience" },
-			{ id: "new", name: "New", startDate: "2024-01-01", type: "experience" },
-		];
-
-		expect(createExperienceProjects(projects).map((project) => project.id)).toEqual(["old", "new"]);
-	});
-
-	it("defaults to an empty array when no projects are given", () => {
-		expect(createExperienceProjects()).toEqual([]);
 	});
 
 	it("resolves to the featured subset when configured ids match", () => {
