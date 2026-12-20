@@ -271,6 +271,7 @@ Keep route behavior predictable:
 - `/resume.json` redirects or falls back to a localized resume JSON route.
 - `/impressum` and localized legal routes.
 - `/datenschutz` and localized privacy routes.
+- `/impressum`, `/datenschutz` and `/auf-anfrage` are legacy URLs: Netlify answers them with a 301 to the German page, and their meta-refresh pages are the fallback elsewhere. Both take the target from `src/lib/config/legacy-routes.ts`.
 - Short aliases for print-friendly links on the primary domain.
 
 Short links should be human-readable and owned by the domain. Define them only in `src/lib/data/short-links.ts`; `pnpm build:redirects` turns them into Netlify's `build/_redirects`.
@@ -332,7 +333,7 @@ pnpm build:json-resume   # resolve redacted fields of resume.i18n.json -> .gener
 pnpm build:typst-data    # -> typst/content/{de,en}.typ.json (implies build:json-resume)
 pnpm build:pdf           # -> static/{de,en}/*.pdf (implies build:json-resume; internally also runs build-typst-data.ts)
 pnpm build:vite          # vite build -> build/
-pnpm build:redirects     # short links -> build/_redirects
+pnpm build:redirects     # short links, legacy URLs -> build/_redirects
 pnpm build:sitemap       # crawl build/ -> build/sitemap.xml, build/robots.txt
 pnpm build               # build:json-resume -> build:pdf -> build:paraglide -> build:vite -> build:redirects -> build:sitemap
 ```

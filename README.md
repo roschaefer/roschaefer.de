@@ -138,6 +138,7 @@ Important deployment behavior:
 - `/` redirects to `/de` or `/en` via a Netlify edge function based on `Accept-Language`
 - `/resume.json` redirects to `/de/resume.json` or `/en/resume.json`
 - human-readable short links like `/linkedin` or `/oss-contributors-35c3` are defined in `src/lib/data/short-links.ts` and generated into `build/_redirects`
+- the old unlocalized legal URLs `/impressum`, `/datenschutz` and `/auf-anfrage` get a permanent 301 to the German pages, generated into `build/_redirects` from `src/lib/config/legacy-routes.ts`
 
 ## PDF Build And Deploy
 

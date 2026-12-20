@@ -10,8 +10,8 @@ publish = "build"
 NODE_VERSION = "26"
 MISE_DISABLE_TOOLS = "node,pnpm,sops,age"
 
-# Short links like /linkedin are generated into build/_redirects from
-# src/lib/data/short-links.ts by scripts/build-redirects.ts.
+# Short links like /linkedin and the legacy legal URLs like /impressum are
+# generated into build/_redirects by scripts/build-redirects.ts.
 
 [[redirects]]
 from = "/gc/count.js"
