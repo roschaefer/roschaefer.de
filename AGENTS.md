@@ -273,7 +273,7 @@ Keep route behavior predictable:
 - `/datenschutz` and localized privacy routes.
 - Short aliases for print-friendly links on the primary domain.
 
-Short links should be human-readable and owned by the domain. Keep definitions in `src/lib/data/short-links.ts` and `netlify.toml` aligned.
+Short links should be human-readable and owned by the domain. Define them only in `src/lib/data/short-links.ts`; `pnpm build:redirects` turns them into Netlify's `build/_redirects`.
 
 ## Quality Bar
 
@@ -307,7 +307,6 @@ Testing:
 - Unit test data mapping, duration calculations, content joins, and provider/embed decisions.
 - Unit test Typst data generation.
 - Test locale preference parsing and localized resume parity.
-- Test short-link parity between TypeScript data and `netlify.toml`.
 - Use accessibility tests for rendered pages where practical.
 - Verify generated PDFs in CI for both locales.
 
@@ -333,8 +332,9 @@ pnpm build:json-resume   # resolve redacted fields of resume.i18n.json -> .gener
 pnpm build:typst-data    # -> typst/content/{de,en}.typ.json (implies build:json-resume)
 pnpm build:pdf           # -> static/{de,en}/*.pdf (implies build:json-resume; internally also runs build-typst-data.ts)
 pnpm build:vite          # vite build -> build/
+pnpm build:redirects     # short links -> build/_redirects
 pnpm build:sitemap       # crawl build/ -> build/sitemap.xml, build/robots.txt
-pnpm build               # build:json-resume -> build:pdf -> build:paraglide -> build:vite -> build:sitemap
+pnpm build               # build:json-resume -> build:pdf -> build:paraglide -> build:vite -> build:redirects -> build:sitemap
 ```
 
 Verification, from fastest to slowest:

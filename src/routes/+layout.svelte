@@ -1,14 +1,18 @@
 <script lang="ts">
-import { onMount } from "svelte";
+import { onMount, type Snippet } from "svelte";
 import { siteUrl } from "#lib/config/site.ts";
+import { localeFromPath } from "#lib/utils/locale-from-path.ts";
 import { afterNavigate } from "$app/navigation";
 import "../app.css";
+
+const { children }: { children: Snippet } = $props();
 
 type GoatCounter = { count: (opts: { path: string }) => void };
 
 const productionHostname = new URL(siteUrl).hostname;
 
 afterNavigate(({ from }) => {
+	document.documentElement.lang = localeFromPath(location.pathname);
 	if (from !== null) {
 		(window as { goatcounter?: GoatCounter }).goatcounter?.count({
 			path: location.pathname + location.search + location.hash,
@@ -34,4 +38,4 @@ onMount(() => {
 });
 </script>
 
-<slot />
+{@render children()}

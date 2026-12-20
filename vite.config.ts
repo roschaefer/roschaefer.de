@@ -12,9 +12,9 @@ export default defineConfig({
 		sveltekit({
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
-			prerender: { handleHttpError: "warn" },
+			prerender: { handleHttpError: "fail" },
 		}),
 	],
 	server: { fs: { allow: [workspaceRoot] } },
-	test: { include: ["src/**/*.{test,spec}.{ts,js}"] },
+	test: { include: ["src/**/*.{test,spec}.{ts,js}", "scripts/**/*.test.ts"] },
 });
