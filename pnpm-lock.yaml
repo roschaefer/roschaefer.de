@@ -31,7 +31,7 @@ importers:
         version: 4.6.0
       '@jsonresume/schema':
         specifier: ^1.3.0
-        version: 1.7.1
+        version: 1.11.0
       '@playwright/test':
         specifier: 1.62.1
         version: 1.62.1
@@ -290,8 +290,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@jsonresume/schema@1.7.1':
-    resolution: {integrity: sha512-I8JVRR3C36RK8itG3QlcxT5uQNUVgPdHAQu+XsBnAUoU09cmhq+FDbaRT5PR4JbuOwVmpRvHElWFsrggRpbvrw==}
+  '@jsonresume/schema@1.11.0':
+    resolution: {integrity: sha512-YqA4fpvGYBJTJNiM5LJge6PRtrRu+jUIUVjhMdy/dA8gLaLx95BgRzFW6kFfYPuBFPY2wcT1YhA3wxAayjcMOw==}
     engines: {node: '>=20'}
 
   '@lix-js/sdk@0.20.1':
@@ -1435,7 +1435,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@jsonresume/schema@1.7.1':
+  '@jsonresume/schema@1.11.0':
     dependencies:
       jsonschema: 1.5.0
 
