@@ -16,10 +16,10 @@ importers:
         version: 2.5.8
       '@fontsource-variable/jost':
         specifier: ^5.2.8
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/titillium-web':
         specifier: ^5.2.8
-        version: 5.3.0
+        version: 5.3.1
       '@inlang/paraglide-js':
         specifier: ^2.21.0
         version: 2.29.3(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(jiti@2.7.0))
@@ -240,11 +240,11 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource-variable/jost@5.3.0':
-    resolution: {integrity: sha512-9FS8iBMJnfyPqQOi9dfMjSwYBIWd0kBD3/jl8VvtbIMY2pK+CSp3oAaTLS1V60rDoM7AfyPvuT+IUfJfGeCTKg==}
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
 
-  '@fontsource/titillium-web@5.3.0':
-    resolution: {integrity: sha512-+nO3ACtHoBgBgq5rzKYImyJqcbRR5cG7D5O73Iu9qMEVlpQ4KVpdDs+XJexZ6Tgcek4xSlkCI82Xd3yLNF++6w==}
+  '@fontsource/titillium-web@5.3.1':
+    resolution: {integrity: sha512-txF29UZsXLU2PJIEGDB5gvgeyk97GX/M2gE4NYkO6eY3qQhAOhAwS/pbCagr68nneGJEuL3h7ZdXX/xVmhfxvA==}
 
   '@inlang/paraglide-js@2.29.3':
     resolution: {integrity: sha512-aI9gT7zGTpr/l8tZM7OXHrgGruZ6jcu2iIqIw8QXKOGOY4akF3u1cIK6EBsttBm+DHI0FGiwCl8xVUjz7kDZHg==}
@@ -1372,9 +1372,9 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/jost@5.3.0': {}
+  '@fontsource-variable/jost@5.3.1': {}
 
-  '@fontsource/titillium-web@5.3.0': {}
+  '@fontsource/titillium-web@5.3.1': {}
 
   '@inlang/paraglide-js@2.29.3(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(jiti@2.7.0))':
     dependencies:
