@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const expectedLanguages = {
 	"/": "de",
@@ -20,15 +20,41 @@ for (const [route, language] of Object.entries(expectedLanguages)) {
 	});
 }
 
-test("switching the language updates the page language without a reload", async ({ page }) => {
-	await page.goto("/de/");
-	await expect(page.locator("html")).toHaveAttribute("lang", "de");
+const localizedPages = [
+	{ de: "/de/", en: "/en/" },
+	{ de: "/de/impressum/", en: "/en/imprint/" },
+	{ de: "/de/datenschutz/", en: "/en/privacy/" },
+	{ de: "/de/auf-anfrage/", en: "/en/on-request/" },
+];
 
-	await page.getByRole("link", { name: "EN", exact: true }).click();
-	await expect(page).toHaveURL(/\/en\/$/);
-	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+const legalNavigation = { de: "Rechtliche Navigation", en: "Legal navigation" };
 
-	await page.getByRole("link", { name: "DE", exact: true }).click();
-	await expect(page).toHaveURL(/\/de\/$/);
-	await expect(page.locator("html")).toHaveAttribute("lang", "de");
-});
+const expectPageIn = async (page: Page, language: "de" | "en", route: string) => {
+	await expect(page).toHaveURL(route);
+	await expect(page.locator("html")).toHaveAttribute("lang", language);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		"href",
+		`https://roschaefer.de${route}`,
+	);
+	await expect(page.getByRole("navigation", { name: legalNavigation[language] })).toBeVisible();
+};
+
+for (const { de, en } of localizedPages) {
+	test(`switching the language updates ${de} to ${en} and back without a reload`, async ({
+		page,
+	}) => {
+		await page.goto(de);
+		await page.evaluate(() => {
+			document.documentElement.dataset.sameDocument = "true";
+		});
+		await expectPageIn(page, "de", de);
+
+		await page.getByRole("link", { name: "EN", exact: true }).click();
+		await expectPageIn(page, "en", en);
+
+		await page.getByRole("link", { name: "DE", exact: true }).click();
+		await expectPageIn(page, "de", de);
+
+		await expect(page.locator("html")).toHaveAttribute("data-same-document", "true");
+	});
+}
