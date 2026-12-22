@@ -97,7 +97,7 @@ markUsed(() => [
 					<br />
 					53797 Lohmar
 					<br />
-					Germany
+					{locale === "de" ? "Deutschland" : "Germany"}
 				</address>
 				<ContactLinks locale={locale} />
 			</article>
