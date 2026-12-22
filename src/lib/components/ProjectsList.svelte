@@ -8,7 +8,6 @@ import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { formatMonthYear } from "#lib/utils/format-date.ts";
-import { markUsed } from "#lib/utils/mark-used.ts";
 import { redactedClient } from "#routes/[lang=lang]/[slug=redactedClient]/slugs.ts";
 
 interface Props {
@@ -59,25 +58,6 @@ const expand = async () => {
 onMount(() => {
 	enhanced = true;
 });
-
-markUsed(() => [
-	redactedClient,
-	featured,
-	linkableSkillIds,
-	activeAnchorTargetId,
-	isExpanded,
-	redactedClientPath,
-	t,
-	projectKeywordListId,
-	expand,
-	showAllLabel,
-	ProjectKeywordPills,
-	NewspaperIcon,
-	pressEntryId,
-	printLinkLabel,
-	formatMonthYear,
-	m,
-]);
 </script>
 
 <div class="grid gap-6 lg:grid-cols-2">
