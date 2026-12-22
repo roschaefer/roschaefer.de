@@ -2,7 +2,8 @@
 import ImprintPage from "#lib/components/ImprintPage.svelte";
 import { markUsed } from "#lib/utils/mark-used.ts";
 
-markUsed(ImprintPage);
+const { data } = $props();
+markUsed(() => [ImprintPage, data]);
 </script>
 
-<ImprintPage locale="de" path="/de/impressum/" alternatePath="/en/imprint/" />
+<ImprintPage locale={data.locale} />

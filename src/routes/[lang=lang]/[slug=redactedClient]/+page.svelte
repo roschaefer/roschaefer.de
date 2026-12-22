@@ -2,7 +2,8 @@
 import RedactedClientPage from "#lib/components/RedactedClientPage.svelte";
 import { markUsed } from "#lib/utils/mark-used.ts";
 
-markUsed(RedactedClientPage);
+const { data } = $props();
+markUsed(() => [RedactedClientPage, data]);
 </script>
 
-<RedactedClientPage locale="en" path="/en/on-request/" alternatePath="/de/auf-anfrage/" />
+<RedactedClientPage locale={data.locale} />

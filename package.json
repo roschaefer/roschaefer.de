@@ -11,8 +11,9 @@
 		"build:typst-data": "pnpm build:json-resume && node scripts/build-typst-data.ts",
 		"build:pdf": "pnpm build:json-resume && node scripts/build-pdfs.ts",
 		"build:vite": "vite build",
+		"build:redirects": "node scripts/build-redirects.ts",
 		"build:sitemap": "node scripts/build-sitemap.ts",
-		"build": "pnpm build:json-resume && pnpm build:pdf && pnpm build:paraglide && pnpm build:vite && pnpm build:sitemap",
+		"build": "pnpm build:json-resume && pnpm build:pdf && pnpm build:paraglide && pnpm build:vite && pnpm build:redirects && pnpm build:sitemap",
 		"dev": "pnpm build:paraglide && pnpm build:json-resume && vite dev",
 		"preview": "vite preview --outDir build",
 		"check:types": "pnpm build:paraglide && pnpm build:json-resume && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -50,6 +51,7 @@
 		"vitest": "^4.1.10"
 	},
 	"imports": {
-		"#lib/*": "./src/lib/*"
+		"#lib/*": "./src/lib/*",
+		"#routes/*": "./src/routes/*"
 	}
 }
