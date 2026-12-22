@@ -11,8 +11,8 @@ import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import { pressEntryId, projectEntryId, skillEntryId } from "#lib/data/resume.ts";
 import { resumePdfFilename, resumePdfPath } from "#lib/data/resume-pdf.ts";
 import { printLinkLabel } from "#lib/data/short-links.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { imprint } from "#routes/[lang=lang]/[slug=imprint]/slugs.ts";
@@ -20,10 +20,10 @@ import { privacy } from "#routes/[lang=lang]/[slug=privacy]/slugs.ts";
 
 interface Props {
 	content: SiteContent;
-	locale: Locale;
 }
 
-const { content, locale }: Props = $props();
+const { content }: Props = $props();
+const locale = $derived(getLocale());
 
 let activeAnchorTargetId = $state<string | null>(null);
 let projectsExpanded = $state(false);
@@ -131,8 +131,6 @@ const primaryProfiles = $derived(
 );
 
 const otherLocale = $derived(otherLocaleOf(locale));
-const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
-	message({}, { locale });
 const pageUrl = $derived(`${siteUrl}/${locale}/`);
 const ogLocale = $derived(openGraphLocales[locale]);
 const pdfPath = $derived(resumePdfPath(locale));
@@ -164,45 +162,45 @@ const formatYear = (value?: string) => {
 };
 const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 	const start = formatYear(entry.startDate);
-	const end = entry.endDate ? formatYear(entry.endDate) : t(m.present);
+	const end = entry.endDate ? formatYear(entry.endDate) : m.present();
 	return [start, end].filter(Boolean).join(" - ");
 };
 </script>
 
 <svelte:head>
-	<title>{t(m.site_title)}</title>
-	<meta name="description" content={t(m.meta_description)} />
+	<title>{m.site_title()}</title>
+	<meta name="description" content={m.meta_description()} />
 	<link rel="canonical" href={pageUrl} />
 	<link rel="alternate" hreflang="de" href={`${siteUrl}/de/`} />
 	<link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
 	<link rel="alternate" hreflang="x-default" href={`${siteUrl}/de/`} />
 	<meta property="og:site_name" content={siteName} />
 	<meta property="og:type" content="website" />
-	<meta property="og:title" content={t(m.site_title)} />
-	<meta property="og:description" content={t(m.meta_description)} />
+	<meta property="og:title" content={m.site_title()} />
+	<meta property="og:description" content={m.meta_description()} />
 	<meta property="og:url" content={pageUrl} />
 	<meta property="og:image" content={siteImage} />
 	<meta property="og:locale" content={ogLocale} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={t(m.site_title)} />
-	<meta name="twitter:description" content={t(m.meta_description)} />
+	<meta name="twitter:title" content={m.site_title()} />
+	<meta name="twitter:description" content={m.meta_description()} />
 	<meta name="twitter:image" content={siteImage} />
 </svelte:head>
 
 <section class="print-only print-fallback px-6 py-8">
 	<h1>{content.basics.name}</h1>
 	<p class="print-fallback-role">{content.basics.label}</p>
-	<h2>{t(m.print_fallback_title)}</h2>
-	<p>{t(m.print_fallback_body)}</p>
+	<h2>{m.print_fallback_title()}</h2>
+	<p>{m.print_fallback_body()}</p>
 	<dl class="print-fallback-links">
 		<div>
-			<dt>{t(m.print_fallback_website)}</dt>
+			<dt>{m.print_fallback_website()}</dt>
 			<dd>
 				<a class="print-fallback-url" href={pageUrl}>{pageUrl}</a>
 			</dd>
 		</div>
 		<div>
-			<dt>{t(m.print_fallback_pdf)}</dt>
+			<dt>{m.print_fallback_pdf()}</dt>
 			<dd>
 				<a class="print-fallback-url" href={pdfUrl}>{pdfUrl}</a>
 			</dd>
@@ -211,23 +209,22 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 </section>
 
 <PageShell
-	locale={locale}
 	homeHref={`/${locale}/`}
 	homeLabel={content.basics.name}
 	currentPath={`/${locale}/`}
 	alternatePath={`/${otherLocale}/`}
 	footerLinks={[
-		{ href: imprint.path(locale), label: t(m.nav_imprint) },
-		{ href: privacy.path(locale), label: t(m.nav_privacy) },
+		{ href: imprint.path(locale), label: m.nav_imprint() },
+		{ href: privacy.path(locale), label: m.nav_privacy() },
 	]}
 	mainClass="mx-auto flex max-w-6xl flex-col gap-24 px-6 pb-20 pt-10 sm:px-8 lg:px-12"
 >
 	{#snippet topNav()}
-		<nav aria-label={t(m.nav_site_label)}>
+		<nav aria-label={m.nav_site_label()}>
 			<ul class="flex list-none flex-wrap gap-6 p-0 text-sm uppercase tracking-[0.22em]">
-				<li><a href={`/${locale}/#projects`}>{t(m.nav_projects)}</a></li>
-				<li><a href={`/${locale}/#experience`}>{t(m.nav_experience)}</a></li>
-				<li><a href={`/${locale}/#contact`}>{t(m.nav_contact)}</a></li>
+				<li><a href={`/${locale}/#projects`}>{m.nav_projects()}</a></li>
+				<li><a href={`/${locale}/#experience`}>{m.nav_experience()}</a></li>
+				<li><a href={`/${locale}/#contact`}>{m.nav_contact()}</a></li>
 			</ul>
 		</nav>
 	{/snippet}
@@ -241,16 +238,16 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 				<h1
 					id="intro-title"
 					class="hero-heading theme-heading max-w-4xl max-[23rem]:text-5xl"
-					aria-label={`${t(m.hero_heading_line_1)} ${t(m.hero_heading_line_2)} ${t(m.hero_heading_line_3)} ${t(m.hero_heading_line_4)}`}
+					aria-label={`${m.hero_heading_line_1()} ${m.hero_heading_line_2()} ${m.hero_heading_line_3()} ${m.hero_heading_line_4()}`}
 				>
 					<span aria-hidden="true">
-						<span class="block">{t(m.hero_heading_line_1)}</span>
-						<span class="block">{t(m.hero_heading_line_2)}</span>
+						<span class="block">{m.hero_heading_line_1()}</span>
+						<span class="block">{m.hero_heading_line_2()}</span>
 						<span class="block text-[var(--color-brand-cyan)]">
-							{t(m.hero_heading_line_3)}
+							{m.hero_heading_line_3()}
 						</span>
 						<span class="block text-[var(--color-brand-cyan)]">
-							{t(m.hero_heading_line_4)}
+							{m.hero_heading_line_4()}
 						</span>
 					</span>
 				</h1>
@@ -261,7 +258,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 							class="theme-button-primary inline-flex rounded-full border-4 px-5 py-3 text-sm font-bold uppercase tracking-[0.2em] no-underline transition hover:scale-105 focus-visible:scale-105"
 							href={`/${locale}/#projects`}
 						>
-							{t(m.hero_browse_projects)}
+							{m.hero_browse_projects()}
 						</a>
 					</li>
 					<li>
@@ -269,7 +266,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 							class="theme-button-secondary inline-flex rounded-full border-4 px-5 py-3 text-sm font-bold uppercase tracking-[0.2em] no-underline transition hover:scale-105 focus-visible:scale-105"
 							href={`/${locale}/#contact`}
 						>
-							{t(m.hero_contact)}
+							{m.hero_contact()}
 						</a>
 					</li>
 				</ul>
@@ -291,13 +288,13 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 						src="/roschaefer.jpg"
 						width="320"
 						height="320"
-						alt={t(m.portrait_alt)}
+						alt={m.portrait_alt()}
 					/>
 				</figure>
 				<dl class="grid gap-4">
 					<div>
 						<dt class="text-xs uppercase tracking-[0.28em] text-[var(--color-brand-muted)]">
-							{t(m.based_in)}
+							{m.based_in()}
 						</dt>
 						<dd class="theme-heading mt-1">
 							{locationLabel}
@@ -305,7 +302,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 					</div>
 					<div>
 						<dt class="text-xs uppercase tracking-[0.28em] text-[var(--color-brand-muted)]">
-							{t(m.languages)}
+							{m.languages()}
 						</dt>
 						<dd class="theme-heading mt-1">
 							{content.languages.map((entry) => entry.language).join(" . ")}
@@ -348,10 +345,10 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 									data-testid="pdf-cta-title"
 									class="block text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-brand-link)]"
 								>
-									{t(m.cv_pdf_download)}
+									{m.cv_pdf_download()}
 								</span>
 								<span class="mt-1 block text-sm text-[var(--color-brand-text)]">
-									{t(m.cv_pdf_download_hint)}
+									{m.cv_pdf_download_hint()}
 								</span>
 							</span>
 						</a>
@@ -375,10 +372,10 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 							</span>
 							<span class="min-w-0">
 								<span class="block text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-brand-link)]">
-									{t(m.cv_ats_download)}
+									{m.cv_ats_download()}
 								</span>
 								<span class="mt-1 block text-sm text-[var(--color-brand-text)]">
-									{t(m.cv_ats_download_hint)}
+									{m.cv_ats_download_hint()}
 								</span>
 							</span>
 						</a>
@@ -390,21 +387,20 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{t(m.resume_json_link_label)}
+					{m.resume_json_link_label()}
 				</a>
 			</aside>
 		</section>
 
 		<PortfolioSection
 			id="experience"
-			eyebrow={t(m.tech_experience_eyebrow)}
-			title={t(m.tech_experience_title)}
-			intro={t(m.tech_experience_intro)}
+			eyebrow={m.tech_experience_eyebrow()}
+			title={m.tech_experience_title()}
+			intro={m.tech_experience_intro()}
 		>
 			<TechExperienceList
 				featured={content.techExperience}
 				remaining={content.remainingTechExperience}
-				{locale}
 				{linkableProjectIds}
 				{activeAnchorTargetId}
 				bind:expanded={technologiesExpanded}
@@ -413,13 +409,12 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 
 		<PortfolioSection
 			id="projects"
-			eyebrow={t(m.selected_work_eyebrow)}
-			title={t(m.selected_work_title)}
+			eyebrow={m.selected_work_eyebrow()}
+			title={m.selected_work_title()}
 		>
 			<ProjectsList
 				featured={content.featuredProjects}
 				remaining={content.remainingProjects}
-				{locale}
 				{linkableSkillIds}
 				{activeAnchorTargetId}
 				bind:expanded={projectsExpanded}
@@ -429,17 +424,16 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		{#if content.mentoringProjects.length > 0}
 			<PortfolioSection
 				id="mentoring"
-				eyebrow={t(m.mentoring_eyebrow)}
-				title={t(m.mentoring_title)}
-				intro={t(m.mentoring_intro)}
+				eyebrow={m.mentoring_eyebrow()}
+				title={m.mentoring_title()}
+				intro={m.mentoring_intro()}
 			>
 				<ProjectsList
 					featured={content.mentoringProjects}
 					remaining={content.remainingMentoringProjects}
-					{locale}
 					{linkableSkillIds}
 					{activeAnchorTargetId}
-					showAllLabel={t(m.show_all_mentoring)}
+					showAllLabel={m.show_all_mentoring()}
 					bind:expanded={mentoringExpanded}
 				/>
 			</PortfolioSection>
@@ -448,17 +442,16 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		{#if content.volunteeringProjects.length > 0}
 			<PortfolioSection
 				id="volunteering"
-				eyebrow={t(m.volunteering_eyebrow)}
-				title={t(m.volunteering_title)}
-				intro={t(m.volunteering_intro)}
+				eyebrow={m.volunteering_eyebrow()}
+				title={m.volunteering_title()}
+				intro={m.volunteering_intro()}
 			>
 				<ProjectsList
 					featured={content.volunteeringProjects}
 					remaining={content.remainingVolunteeringProjects}
-					{locale}
 					{linkableSkillIds}
 					{activeAnchorTargetId}
-					showAllLabel={t(m.show_all_volunteering)}
+					showAllLabel={m.show_all_volunteering()}
 					bind:expanded={volunteeringExpanded}
 				/>
 			</PortfolioSection>
@@ -466,9 +459,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 
 		<PortfolioSection
 			id="talks"
-			eyebrow={t(m.speaking_eyebrow)}
-			title={t(m.talks_title)}
-			intro={t(m.talks_intro)}
+			eyebrow={m.speaking_eyebrow()}
+			title={m.talks_title()}
+			intro={m.talks_intro()}
 		>
 			<ul class="grid list-none gap-4 p-0 lg:grid-cols-2">
 				{#each content.talks.slice(0, 6) as talk}
@@ -494,7 +487,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 									class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--color-brand-line)] px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--color-brand-cyan-soft)] no-underline transition hover:border-[var(--color-brand-cyan)]"
 								>
 									<NewspaperIcon class="h-3.5 w-3.5 shrink-0" />
-									{t(m.press_coverage_label)} ({pressLinks.length})
+									{m.press_coverage_label()} ({pressLinks.length})
 								</a>
 							{/if}
 						</article>
@@ -506,9 +499,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		{#if content.education.length > 0}
 			<PortfolioSection
 				id="education"
-				eyebrow={t(m.education_eyebrow)}
-				title={t(m.education_title)}
-				intro={t(m.education_intro)}
+				eyebrow={m.education_eyebrow()}
+				title={m.education_title()}
+				intro={m.education_intro()}
 			>
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.education as education}
@@ -538,7 +531,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 									<dl class="mt-4 rounded-[1rem] border border-[var(--color-brand-line)] bg-[color:color-mix(in_srgb,var(--color-brand-panel)_76%,transparent)] p-3">
 										<div class="flex items-start justify-between gap-4">
 											<dt class="pt-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-brand-muted)]">
-												{t(m.education_score)}
+												{m.education_score()}
 											</dt>
 											<dd class="text-right text-sm font-semibold leading-tight text-[var(--color-brand-text)]">
 												{education.score}
@@ -556,9 +549,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		{#if content.awards.length > 0}
 			<PortfolioSection
 				id="awards"
-				eyebrow={t(m.awards_eyebrow)}
-				title={t(m.awards_title)}
-				intro={t(m.awards_intro)}
+				eyebrow={m.awards_eyebrow()}
+				title={m.awards_title()}
+				intro={m.awards_intro()}
 			>
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.awards as award}
@@ -594,9 +587,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		{#if content.press.length > 0}
 			<PortfolioSection
 				id="press"
-				eyebrow={t(m.press_eyebrow)}
-				title={t(m.press_title)}
-				intro={t(m.press_intro)}
+				eyebrow={m.press_eyebrow()}
+				title={m.press_title()}
+				intro={m.press_intro()}
 			>
 				<ol class="grid list-none gap-4 p-0 md:grid-cols-2">
 					{#each content.press as feature}
@@ -646,9 +639,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 		<section id="contact" aria-labelledby="contact-title" class="border-t border-[var(--color-brand-line)] pt-10">
 			<div class="flex flex-col gap-6">
 				<div class="space-y-4">
-					<h2 id="contact-title" class="theme-heading">{t(m.contact_title)}</h2>
-					<ContactLinks locale={locale} />
-					<p>{t(m.contact_summary)}</p>
+					<h2 id="contact-title" class="theme-heading">{m.contact_title()}</h2>
+					<ContactLinks />
+					<p>{m.contact_summary()}</p>
 				</div>
 				<ul class="flex list-none flex-wrap gap-6 p-0 text-sm uppercase tracking-[0.2em]">
 					{#each content.profiles as profile}

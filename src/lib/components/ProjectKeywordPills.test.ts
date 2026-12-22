@@ -11,7 +11,6 @@ describe("ProjectKeywordPills", () => {
 			props: {
 				keywords: keywords(9),
 				listId: "project-keywords-test",
-				locale: "en",
 				visibleSkillIds: new Set<string>(),
 				enhanced: true,
 			},
@@ -28,7 +27,6 @@ describe("ProjectKeywordPills", () => {
 			props: {
 				keywords: keywords(10),
 				listId: "project-keywords-test",
-				locale: "en",
 				visibleSkillIds: new Set<string>(),
 				enhanced: true,
 			},
@@ -46,7 +44,6 @@ describe("ProjectKeywordPills", () => {
 			props: {
 				keywords: ["TypeScript", "Does Not Exist"],
 				listId: "project-keywords-test",
-				locale: "en",
 				visibleSkillIds: new Set(["skill-typescript"]),
 				enhanced: true,
 			},

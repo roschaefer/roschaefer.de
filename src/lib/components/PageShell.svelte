@@ -3,8 +3,8 @@ import type { Snippet } from "svelte";
 
 import ThemeToggle from "#lib/components/ThemeToggle.svelte";
 import { otherLocale as otherLocaleOf } from "#lib/config/locales.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 
 type FooterLink = {
 	href: string;
@@ -12,7 +12,6 @@ type FooterLink = {
 };
 
 interface Props {
-	locale: Locale;
 	homeHref: string;
 	homeLabel: string;
 	currentPath: string;
@@ -24,7 +23,6 @@ interface Props {
 }
 
 const {
-	locale,
 	homeHref,
 	homeLabel,
 	currentPath,
@@ -34,6 +32,7 @@ const {
 	topNav,
 	children,
 }: Props = $props();
+const locale = $derived(getLocale());
 
 const otherLocale = $derived(otherLocaleOf(locale));
 </script>
@@ -46,7 +45,7 @@ const otherLocale = $derived(otherLocaleOf(locale));
 					{homeLabel}
 				</a>
 				<div class="ml-auto flex flex-wrap items-center justify-end gap-6 text-right">
-					<nav aria-label={m.lang_switch({}, { locale })}>
+					<nav aria-label={m.lang_switch()}>
 						<ul class="flex list-none gap-3 p-0 text-sm uppercase tracking-[0.2em]">
 							<li>
 								<a
@@ -68,13 +67,13 @@ const otherLocale = $derived(otherLocaleOf(locale));
 						</ul>
 					</nav>
 					<ThemeToggle
-						label={m.theme_switch_label({}, { locale })}
-						systemLabel={m.theme_system({}, { locale })}
-						lightLabel={m.theme_light({}, { locale })}
-						darkLabel={m.theme_dark({}, { locale })}
-						useSystem={m.theme_use_system({}, { locale })}
-						useLight={m.theme_use_light({}, { locale })}
-						useDark={m.theme_use_dark({}, { locale })}
+						label={m.theme_switch_label()}
+						systemLabel={m.theme_system()}
+						lightLabel={m.theme_light()}
+						darkLabel={m.theme_dark()}
+						useSystem={m.theme_use_system()}
+						useLight={m.theme_use_light()}
+						useDark={m.theme_use_dark()}
 					/>
 				</div>
 			</div>
@@ -91,7 +90,7 @@ const otherLocale = $derived(otherLocaleOf(locale));
 
 		<footer class="border-t border-[var(--color-brand-line)]">
 			<div class="mx-auto max-w-6xl px-6 py-8 sm:px-8 lg:px-12">
-				<nav aria-label={m.nav_legal_label({}, { locale })}>
+				<nav aria-label={m.nav_legal_label()}>
 					<ul class="flex list-none flex-wrap gap-6 p-0 text-sm uppercase tracking-[0.2em]">
 						{#each footerLinks as link}
 							<li><a href={link.href}>{link.label}</a></li>

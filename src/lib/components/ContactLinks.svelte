@@ -1,19 +1,15 @@
 <script lang="ts">
 import { getResume } from "#lib/data/resume.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 
-interface Props {
-	locale: Locale;
-}
-
-const { locale }: Props = $props();
+const locale = $derived(getLocale());
 const basics = $derived(getResume(locale).basics);
 </script>
 
 <ul class="flex flex-wrap gap-x-8 gap-y-2 list-none p-0">
 	<li>
-		{m.contact_email_label({}, { locale })}:
+		{m.contact_email_label()}:
 		<a
 			class="print-url print-mailto"
 			href={`mailto:${basics.email}`}
@@ -24,13 +20,13 @@ const basics = $derived(getResume(locale).basics);
 	</li>
 	{#if basics.signal}
 		<li>
-			{m.contact_signal_label({}, { locale })}:
+			{m.contact_signal_label()}:
 			<a
 				class="print-url"
 				href={basics.signal}
-				data-print-label={m.contact_signal_link_label({}, { locale })}
+				data-print-label={m.contact_signal_link_label()}
 			>
-				{m.contact_signal_link_label({}, { locale })}
+				{m.contact_signal_link_label()}
 			</a>
 		</li>
 	{/if}

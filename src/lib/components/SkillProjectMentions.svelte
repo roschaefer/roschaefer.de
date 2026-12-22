@@ -10,19 +10,17 @@ export const shouldCollapseSkillProjects = (
 <script lang="ts">
 import { onMount, tick } from "svelte";
 import { projectEntryId } from "#lib/data/resume.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 
 interface Props {
 	projects: SiteContent["techExperience"][number]["projects"];
 	listId: string;
-	locale: Locale;
 	linkableProjectIds: Set<string>;
 	enhanced?: boolean;
 }
 
-let { projects, listId, locale, linkableProjectIds, enhanced = false }: Props = $props();
+let { projects, listId, linkableProjectIds, enhanced = false }: Props = $props();
 
 let expanded = $state(false);
 
@@ -64,7 +62,7 @@ onMount(() => {
 			aria-expanded="false"
 			onclick={expand}
 		>
-			{m.and_more({}, { locale })}
+			{m.and_more()}
 		</button>
 	{/if}
 </span>

@@ -10,18 +10,16 @@ export const shouldCollapseKeywordPills = (
 <script lang="ts">
 import { onMount, tick } from "svelte";
 import { skillEntryId } from "#lib/data/resume.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 
 interface Props {
 	keywords: string[];
 	listId: string;
-	locale: Locale;
 	visibleSkillIds: Set<string>;
 	enhanced?: boolean;
 }
 
-let { keywords, listId, locale, visibleSkillIds, enhanced = false }: Props = $props();
+let { keywords, listId, visibleSkillIds, enhanced = false }: Props = $props();
 
 let expanded = $state(false);
 
@@ -74,7 +72,7 @@ onMount(() => {
 				aria-expanded="false"
 				onclick={expand}
 			>
-				{m.project_keywords_show_more({ count: hiddenKeywordCount }, { locale })}
+				{m.project_keywords_show_more({ count: hiddenKeywordCount })}
 			</button>
 		</li>
 	{/if}

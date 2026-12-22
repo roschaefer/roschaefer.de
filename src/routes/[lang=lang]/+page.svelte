@@ -4,4 +4,4 @@ import PortfolioPage from "#lib/components/PortfolioPage.svelte";
 const { data } = $props();
 </script>
 
-<PortfolioPage content={data.content} locale={data.locale} />
+<PortfolioPage content={data.content} />
