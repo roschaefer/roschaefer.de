@@ -331,7 +331,9 @@ markUsed(() => [
 					<img
 						class="aspect-square w-28 rounded-[1.5rem] border border-[var(--color-brand-line)] bg-[var(--color-brand-photo-bg)] object-cover shadow-[0_0_40px_var(--color-brand-shadow)]"
 						src="/roschaefer.jpg"
-						alt="Portrait of Robert Schäfer"
+						width="320"
+						height="320"
+						alt={t(m.portrait_alt)}
 					/>
 				</figure>
 				<dl class="grid gap-4">
