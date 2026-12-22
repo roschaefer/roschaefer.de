@@ -4,8 +4,8 @@ import NewspaperIcon from "#lib/components/NewspaperIcon.svelte";
 import ProjectKeywordPills from "#lib/components/ProjectKeywordPills.svelte";
 import { pressEntryId, projectEntryId } from "#lib/data/resume.ts";
 import { printLinkLabel } from "#lib/data/short-links.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { redactedClient } from "#routes/[lang=lang]/[slug=redactedClient]/slugs.ts";
@@ -19,7 +19,6 @@ interface Props {
 		| SiteContent["remainingProjects"]
 		| SiteContent["remainingMentoringProjects"]
 		| SiteContent["remainingVolunteeringProjects"];
-	locale: Locale;
 	linkableSkillIds: Set<string>;
 	activeAnchorTargetId: string | null;
 	showAllLabel?: string;
@@ -29,20 +28,18 @@ interface Props {
 let {
 	featured,
 	remaining,
-	locale,
 	linkableSkillIds,
 	activeAnchorTargetId,
 	showAllLabel,
 	expanded = $bindable(false),
 }: Props = $props();
+const locale = $derived(getLocale());
 
 let enhanced = $state(false);
 
 const collapses = $derived(remaining.length > 0);
 const isExpanded = $derived(!enhanced || expanded || !collapses);
 const redactedClientPath = $derived(redactedClient.path(locale));
-const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
-	message({}, { locale });
 type ProjectListEntry = Props["featured"][number] | Props["remaining"][number];
 
 const projectKeywordListId = (project: ProjectListEntry, index: number) =>
@@ -75,7 +72,7 @@ onMount(() => {
 			class="theme-card col-span-full flex cursor-pointer items-center justify-center rounded-[1.75rem] p-6 text-sm font-semibold text-[var(--color-brand-cyan)]"
 			onclick={expand}
 		>
-			{`${showAllLabel ?? t(m.show_all_projects)} (${remaining.length})`}
+			{`${showAllLabel ?? m.show_all_projects()} (${remaining.length})`}
 		</button>
 	{/if}
 </div>
@@ -92,16 +89,16 @@ onMount(() => {
 	>
 		<header class="space-y-3">
 			<p class="text-xs uppercase tracking-[0.28em] text-[var(--color-brand-muted)]">
-				{project.roles?.join(", ") ?? t(m.project_fallback)}
+				{project.roles?.join(", ") ?? m.project_fallback()}
 			</p>
 			{#if project.redacted}
 				<h3 class="theme-heading">
-					<a class="no-underline" href={redactedClientPath} aria-label={t(m.redacted_link_label)}>
+					<a class="no-underline" href={redactedClientPath} aria-label={m.redacted_link_label()}>
 						{project.entity}
 					</a>
 				</h3>
 			{:else}
-				<h3 class="theme-heading">{project.entity ?? t(m.independent)}</h3>
+				<h3 class="theme-heading">{project.entity ?? m.independent()}</h3>
 			{/if}
 			<p class="text-sm font-semibold text-[var(--color-brand-text)]">
 				{#if project.url}
@@ -121,7 +118,7 @@ onMount(() => {
 				{#if project.endDate}
 					- <time datetime={project.endDate}>{formatMonthYear(project.endDate, locale)}</time>
 				{:else}
-					- {t(m.present)}
+					- {m.present()}
 				{/if}
 			</p>
 		</header>
@@ -132,7 +129,6 @@ onMount(() => {
 			<ProjectKeywordPills
 				keywords={projectKeywords}
 				listId={keywordListId}
-				{locale}
 				visibleSkillIds={linkableSkillIds}
 			/>
 		{/if}
@@ -142,7 +138,7 @@ onMount(() => {
 				class="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--color-brand-line)] px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-[var(--color-brand-cyan-soft)] no-underline transition hover:border-[var(--color-brand-cyan)]"
 			>
 				<NewspaperIcon class="h-3.5 w-3.5 shrink-0" />
-				{t(m.press_coverage_label)} ({pressLinks.length})
+				{m.press_coverage_label()} ({pressLinks.length})
 			</a>
 		{/if}
 	</article>

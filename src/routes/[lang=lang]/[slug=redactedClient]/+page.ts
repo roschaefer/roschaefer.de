@@ -7,6 +7,4 @@ export const load = ({ params }) => {
 	if (params.slug !== redactedClient.slugs[params.lang]) {
 		error(404);
 	}
-
-	return { locale: params.lang };
 };

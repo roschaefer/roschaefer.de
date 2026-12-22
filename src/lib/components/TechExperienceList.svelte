@@ -2,8 +2,8 @@
 import { onMount, tick } from "svelte";
 import SkillProjectMentions from "#lib/components/SkillProjectMentions.svelte";
 import { projectEntryId, skillEntryId } from "#lib/data/resume.ts";
-import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
+import { getLocale } from "#lib/paraglide/runtime.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 
 type Entry = SiteContent["techExperience"][number];
@@ -12,7 +12,6 @@ type SortKey = "name" | "totalMonths" | "projectCount" | "lastUsedMonth";
 interface Props {
 	featured: SiteContent["techExperience"];
 	remaining: SiteContent["remainingTechExperience"];
-	locale: Locale;
 	linkableProjectIds: Set<string>;
 	activeAnchorTargetId: string | null;
 	expanded?: boolean;
@@ -21,11 +20,11 @@ interface Props {
 let {
 	featured,
 	remaining,
-	locale,
 	linkableProjectIds,
 	activeAnchorTargetId,
 	expanded = $bindable(false),
 }: Props = $props();
+const locale = $derived(getLocale());
 
 let enhanced = $state(false);
 // Default to sorting by recency (descending) so the sort affordance is visible
@@ -68,23 +67,21 @@ $effect(() => {
 	}
 });
 
-const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
-	message({}, { locale });
 const skillProjectListId = (skillName: string) => `${skillEntryId(skillName)}-projects`;
 
 // Below `sm`, the table collapses to one stacked card per row (CSS-only, via
 // max-sm: variants) - these labels reappear as data-label/::before content on
 // each cell there, since the header row itself is hidden at that width.
-const durationLabel = $derived(t(m.tech_experience_duration));
-const projectsLabel = $derived(t(m.tech_experience_projects));
-const recencyLabel = $derived(t(m.tech_experience_recency));
+const durationLabel = $derived(m.tech_experience_duration());
+const projectsLabel = $derived(m.tech_experience_projects());
+const recencyLabel = $derived(m.tech_experience_recency());
 
 // The desktop header exposes sort direction to screen readers via aria-sort
 // on each <th> - the mobile pills aren't columnheaders, so the direction has
 // to be spelled out in their accessible name instead of relying on the
 // (aria-hidden) arrow glyph alone.
 const sortDirectionLabel = $derived(
-	sortDir === "asc" ? t(m.tech_experience_sort_ascending) : t(m.tech_experience_sort_descending),
+	sortDir === "asc" ? m.tech_experience_sort_ascending() : m.tech_experience_sort_descending(),
 );
 
 // On mobile the inline, comma-separated project list wrapped awkwardly next
@@ -193,12 +190,12 @@ onMount(() => {
 		<div
 			class="mb-3 flex flex-wrap gap-2 sm:hidden"
 			role="group"
-			aria-label={t(m.tech_experience_sort_label)}
+			aria-label={m.tech_experience_sort_label()}
 		>
-			{@render mobileSortPill("name", t(m.tech_experience_name))}
-			{@render mobileSortPill("totalMonths", t(m.tech_experience_duration))}
-			{@render mobileSortPill("projectCount", t(m.tech_experience_projects))}
-			{@render mobileSortPill("lastUsedMonth", t(m.tech_experience_recency))}
+			{@render mobileSortPill("name", m.tech_experience_name())}
+			{@render mobileSortPill("totalMonths", m.tech_experience_duration())}
+			{@render mobileSortPill("projectCount", m.tech_experience_projects())}
+			{@render mobileSortPill("lastUsedMonth", m.tech_experience_recency())}
 		</div>
 	{/if}
 	<table class="w-full min-w-[36rem] max-sm:block max-sm:min-w-0 table-fixed border-collapse text-left text-sm">
@@ -211,16 +208,16 @@ onMount(() => {
 		<thead class="max-sm:sr-only">
 			<tr class="border-b border-[var(--color-brand-line)]">
 				<th scope="col" class="p-3" aria-sort={ariaSortFor("name")}>
-					{@render sortButton("name", t(m.tech_experience_name))}
+					{@render sortButton("name", m.tech_experience_name())}
 				</th>
 				<th scope="col" class="p-3" aria-sort={ariaSortFor("totalMonths")}>
-					{@render sortButton("totalMonths", t(m.tech_experience_duration))}
+					{@render sortButton("totalMonths", m.tech_experience_duration())}
 				</th>
 				<th scope="col" class="p-3" aria-sort={ariaSortFor("projectCount")}>
-					{@render sortButton("projectCount", t(m.tech_experience_projects))}
+					{@render sortButton("projectCount", m.tech_experience_projects())}
 				</th>
 				<th scope="col" class="p-3" aria-sort={ariaSortFor("lastUsedMonth")}>
-					{@render sortButton("lastUsedMonth", t(m.tech_experience_recency))}
+					{@render sortButton("lastUsedMonth", m.tech_experience_recency())}
 				</th>
 			</tr>
 		</thead>
@@ -249,7 +246,6 @@ onMount(() => {
 							<SkillProjectMentions
 								projects={entry.projects}
 								listId={skillProjectListId(entry.name)}
-								{locale}
 								{linkableProjectIds}
 							/>
 						</span>
@@ -289,8 +285,8 @@ onMount(() => {
 							onclick={expanded ? collapse : expand}
 						>
 							{expanded
-								? t(m.show_fewer_technologies)
-								: `${t(m.show_all_technologies)} (${hiddenCount})`}
+								? m.show_fewer_technologies()
+								: `${m.show_all_technologies()} (${hiddenCount})`}
 						</button>
 					</td>
 				</tr>
