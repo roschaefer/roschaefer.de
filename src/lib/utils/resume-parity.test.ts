@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { validateResumeParity } from "#lib/utils/resume-parity.ts";
 
-const project = (id: string) => ({ id, type: "experience", name: id, startDate: "2020-01" });
+const project = (id: string, type = "experience") => ({
+	id,
+	type,
+	name: id,
+	startDate: "2020-01",
+});
 const education = (id: string) => ({ id, institution: id, startDate: "2010-01" });
 
 const resumeWith = (featured: Record<string, unknown>) => ({
-	projects: [project("platform"), project("talk")],
+	projects: [
+		project("platform"),
+		project("talk", "presentation"),
+		project("course", "mentoring"),
+		project("website", "volunteering"),
+	],
 	education: [education("msc")],
 	featured,
 });
@@ -17,26 +27,49 @@ describe("resume source", () => {
 
 	it("accepts featured ids that reference existing entries", () => {
 		expect(() =>
-			validateResumeParity(resumeWith({ projectIds: ["platform"], educationIds: ["msc"] })),
+			validateResumeParity(
+				resumeWith({
+					projectIds: ["platform"],
+					talkIds: ["talk"],
+					mentoringIds: ["course"],
+					volunteeringIds: ["website"],
+					educationIds: ["msc"],
+				}),
+			),
 		).not.toThrow();
 	});
 
 	it("rejects a featured education id that matches no education entry", () => {
 		expect(() => validateResumeParity(resumeWith({ educationIds: ["mcs"] }))).toThrow(
-			'featured.educationIds references unknown education id "mcs".',
+			'featured.educationIds: "mcs" is not the id of any education entry.',
 		);
 	});
 
-	it("rejects featured project ids that point at education entries", () => {
-		expect(() => validateResumeParity(resumeWith({ talkIds: ["msc"] }))).toThrow(
-			'featured.talkIds references unknown project id "msc".',
+	it.each([
+		{ key: "projectIds", id: "talk", type: "experience" },
+		{ key: "talkIds", id: "platform", type: "presentation" },
+		{ key: "mentoringIds", id: "website", type: "mentoring" },
+		{ key: "volunteeringIds", id: "course", type: "volunteering" },
+		{ key: "educationIds", id: "platform", type: "education" },
+	])(
+		"rejects an id in featured.$key that belongs to another type of entry",
+		({ key, id, type }) => {
+			expect(() => validateResumeParity(resumeWith({ [key]: [id] }))).toThrow(
+				`featured.${key}: "${id}" is not the id of any ${type} entry.`,
+			);
+		},
+	);
+
+	it("rejects a misspelled featured list, which would otherwise be ignored", () => {
+		expect(() => validateResumeParity(resumeWith({ educationIDs: ["msc"] }))).toThrow(
+			"featured.educationIDs is unknown",
 		);
 	});
 
 	it("rejects duplicate featured ids", () => {
-		expect(() =>
-			validateResumeParity(resumeWith({ mentoringIds: ["platform", "platform"] })),
-		).toThrow("featured.mentoringIds must not contain duplicates.");
+		expect(() => validateResumeParity(resumeWith({ mentoringIds: ["course", "course"] }))).toThrow(
+			"featured.mentoringIds must not contain duplicates.",
+		);
 	});
 
 	it("rejects duplicate education ids", () => {

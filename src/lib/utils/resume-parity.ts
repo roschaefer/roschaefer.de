@@ -1,3 +1,4 @@
+import type { ResumeFeatured } from "#lib/types/resume.ts";
 import source from "../../../resume.i18n.json";
 
 const locales = ["de", "en"] as const;
@@ -85,38 +86,40 @@ const assertDatedEntriesHaveRequiredDates = (value: unknown, path: string[] = []
 	}
 };
 
-const entryIds = (entries: unknown, section: string): string[] => {
-	const ids = (Array.isArray(entries) ? entries : [])
-		.map((entry) => (isPlainObject(entry) && typeof entry.id === "string" ? entry.id : null))
-		.filter((entry): entry is string => entry !== null);
+const entriesWithId = (entries: unknown, section: string) => {
+	const withId = (Array.isArray(entries) ? entries : [])
+		.filter(isPlainObject)
+		.filter((entry) => typeof entry.id === "string");
 
-	if (ids.length !== new Set(ids).size) {
+	if (withId.length !== new Set(withId.map((entry) => entry.id)).size) {
 		throw new Error(`${section} ids in resume.i18n.json must be unique.`);
 	}
 
-	return ids;
+	return withId;
 };
 
-const featuredReferences = [
-	{ key: "projectIds", section: "project" },
-	{ key: "talkIds", section: "project" },
-	{ key: "mentoringIds", section: "project" },
-	{ key: "volunteeringIds", section: "project" },
-	{ key: "educationIds", section: "education" },
-] as const;
+const featuredEntryTypes = {
+	projectIds: "experience",
+	talkIds: "presentation",
+	mentoringIds: "mentoring",
+	volunteeringIds: "volunteering",
+	educationIds: "education",
+} as const satisfies Record<keyof ResumeFeatured, string>;
 
 const assertFeaturedReferencesAreValid = (value: Record<string, unknown>) => {
-	const idsBySection = {
-		project: entryIds(value.projects, "Project"),
-		education: entryIds(value.education, "Education"),
-	};
+	const projects = entriesWithId(value.projects, "Project");
+	const education = entriesWithId(value.education, "Education");
 
-	const featured = isPlainObject(value.featured) ? value.featured : null;
-	if (!featured) {
-		return;
+	const featured = isPlainObject(value.featured) ? value.featured : {};
+	for (const key of Object.keys(featured)) {
+		if (!(key in featuredEntryTypes)) {
+			throw new Error(
+				`featured.${key} is unknown, expected one of ${Object.keys(featuredEntryTypes).join(", ")}.`,
+			);
+		}
 	}
 
-	for (const { key, section } of featuredReferences) {
+	for (const [key, type] of Object.entries(featuredEntryTypes)) {
 		if (!(key in featured)) {
 			continue;
 		}
@@ -130,9 +133,11 @@ const assertFeaturedReferencesAreValid = (value: Record<string, unknown>) => {
 			throw new Error(`featured.${key} must not contain duplicates.`);
 		}
 
+		const candidates =
+			type === "education" ? education : projects.filter((project) => project.type === type);
 		for (const id of ids) {
-			if (!idsBySection[section].includes(id)) {
-				throw new Error(`featured.${key} references unknown ${section} id "${id}".`);
+			if (!candidates.some((entry) => entry.id === id)) {
+				throw new Error(`featured.${key}: "${id}" is not the id of any ${type} entry.`);
 			}
 		}
 	}
@@ -198,7 +203,7 @@ export const validateResumeParity = (resume: Record<string, unknown> = source) =
 	assertNoGeneratedFieldsInSource(resume);
 	assertValidLocalizedNodes(resume);
 	assertDatedEntriesHaveRequiredDates(resume);
-	assertFeaturedReferencesAreValid(resume);
 	assertProjectTypesAreValid(resume);
+	assertFeaturedReferencesAreValid(resume);
 	assertStructuredLinks(resume);
 };
