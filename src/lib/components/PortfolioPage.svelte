@@ -330,10 +330,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 							download={pdfFilename}
 						>
 							<span
-								aria-hidden="true"
 								class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border border-[var(--color-brand-line)] bg-[var(--color-brand-photo-bg)] text-[var(--color-brand-cyan)]"
 							>
-								<svg viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="1.7">
+								<svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="1.7">
 									<path d="M7 3.75h7.5L19 8.25V20.25a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 20.25v-15A1.5 1.5 0 0 1 7.5 3.75Z" />
 									<path d="M14.5 3.75v4.5H19" />
 									<path d="M12 10.75v6.5" />
@@ -360,10 +359,9 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 							download={atsPdfFilename}
 						>
 							<span
-								aria-hidden="true"
 								class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border border-[var(--color-brand-line)] bg-[var(--color-brand-photo-bg)] text-[var(--color-brand-cyan)]"
 							>
-								<svg viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="1.7">
+								<svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="1.7">
 									<path d="M4.75 5.75h14.5" />
 									<path d="M4.75 9.75h14.5" />
 									<path d="M4.75 13.75h8.5" />

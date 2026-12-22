@@ -187,16 +187,15 @@ onMount(() => {
 
 <div bind:this={cardContainer} class="theme-card overflow-x-auto rounded-[1.5rem] p-2 sm:p-4">
 	{#if enhanced}
-		<div
+		<fieldset
 			class="mb-3 flex flex-wrap gap-2 sm:hidden"
-			role="group"
 			aria-label={m.tech_experience_sort_label()}
 		>
 			{@render mobileSortPill("name", m.tech_experience_name())}
 			{@render mobileSortPill("totalMonths", m.tech_experience_duration())}
 			{@render mobileSortPill("projectCount", m.tech_experience_projects())}
 			{@render mobileSortPill("lastUsedMonth", m.tech_experience_recency())}
-		</div>
+		</fieldset>
 	{/if}
 	<table class="w-full min-w-[36rem] max-sm:block max-sm:min-w-0 table-fixed border-collapse text-left text-sm">
 		<colgroup>
