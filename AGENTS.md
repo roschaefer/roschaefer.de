@@ -269,8 +269,7 @@ Keep route behavior predictable:
 - `/de/resume.json`
 - `/en/resume.json`
 - `/resume.json` redirects or falls back to a localized resume JSON route.
-- `/impressum` and localized legal routes.
-- `/datenschutz` and localized privacy routes.
+- Localized legal pages (imprint, privacy, on-request) under `/de/` and `/en/` only; there are no unlocalized aliases.
 - Short aliases for print-friendly links on the primary domain.
 
 Short links should be human-readable and owned by the domain. Define them only in `src/lib/data/short-links.ts`; `pnpm build:redirects` turns them into Netlify's `build/_redirects`.

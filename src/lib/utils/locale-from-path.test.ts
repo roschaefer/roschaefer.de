@@ -12,7 +12,6 @@ describe("localeFromPath", () => {
 
 	it("falls back to German for paths without a locale segment", () => {
 		expect(localeFromPath("/")).toBe("de");
-		expect(localeFromPath("/impressum/")).toBe("de");
 		expect(localeFromPath("/english/")).toBe("de");
 	});
 });
