@@ -10,8 +10,17 @@ export type TechExperience<T extends ResumeProject = ResumeProject> = {
 	projects: T[];
 	projectCount: number;
 	lastUsedMonth: number;
+	monthsSinceLastUsed: number;
 	lastUsedLabel: string;
 	score: number;
+};
+
+export const formatProjectCount = (count: number, locale: Locale): string => {
+	if (locale === "de") {
+		return `${count} ${count === 1 ? "Projekt" : "Projekte"}`;
+	}
+
+	return `${count} ${count === 1 ? "project" : "projects"}`;
 };
 
 const formatRelativeLastUsed = (
@@ -62,6 +71,7 @@ export const createTechExperience = <T extends ResumeProject>(
 				projects,
 				projectCount,
 				lastUsedMonth,
+				monthsSinceLastUsed,
 				lastUsedLabel: formatRelativeLastUsed(lastUsedMonth, currentMonth, locale),
 				score: createScore(totalMonths, projectCount, monthsSinceLastUsed),
 			};
