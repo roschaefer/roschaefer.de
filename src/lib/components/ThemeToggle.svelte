@@ -116,9 +116,9 @@ onMount(() => {
 				aria-label={option.ariaLabel}
 				oninput={() => selectThemePreference(option.value)}
 			/>
-			<span aria-hidden="true" class="flex h-4 w-4 shrink-0 items-center justify-center">
+			<span class="flex h-4 w-4 shrink-0 items-center justify-center">
 				{#if option.value === "system"}
-					<svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
+					<svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
 						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
@@ -126,7 +126,7 @@ onMount(() => {
 						/>
 					</svg>
 				{:else if option.value === "light"}
-					<svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
+					<svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
 						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
@@ -134,7 +134,7 @@ onMount(() => {
 						/>
 					</svg>
 				{:else}
-					<svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
+					<svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-[1.7]">
 						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
