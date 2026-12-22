@@ -1,23 +1,28 @@
 <script lang="ts">
 import ContactLinks from "#lib/components/ContactLinks.svelte";
 import PageShell from "#lib/components/PageShell.svelte";
+import { openGraphLocales, otherLocale } from "#lib/config/locales.ts";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import type { Locale } from "#lib/i18n.ts";
 import * as m from "#lib/paraglide/messages.js";
 import { markUsed } from "#lib/utils/mark-used.ts";
+import { imprint } from "#routes/[lang=lang]/[slug=imprint]/slugs.ts";
+import { privacy } from "#routes/[lang=lang]/[slug=privacy]/slugs.ts";
 
 interface Props {
 	locale: Locale;
-	path: string;
-	alternatePath: string;
 }
 
-const { locale, path, alternatePath }: Props = $props();
+const { locale }: Props = $props();
+const path = $derived(imprint.path(locale));
+const alternatePath = $derived(imprint.path(otherLocale(locale)));
 const pageUrl = $derived(`${siteUrl}${path}`);
 const alternateUrl = $derived(`${siteUrl}${alternatePath}`);
-const ogLocale = $derived(locale === "de" ? "de_DE" : "en_US");
-const privacyPath = $derived(locale === "de" ? "/de/datenschutz/" : "/en/privacy/");
+const ogLocale = $derived(openGraphLocales[locale]);
+const privacyPath = $derived(privacy.path(locale));
 markUsed(() => [
+	imprint,
+	privacy,
 	siteImage,
 	siteName,
 	siteUrl,
@@ -36,8 +41,8 @@ markUsed(() => [
 	<meta name="description" content={m.imprint_page_description({}, { locale })} />
 	<link rel="canonical" href={pageUrl} />
 	<link rel="alternate" hreflang={locale} href={pageUrl} />
-	<link rel="alternate" hreflang={locale === "de" ? "en" : "de"} href={alternateUrl} />
-	<link rel="alternate" hreflang="x-default" href={`${siteUrl}/de/impressum/`} />
+	<link rel="alternate" hreflang={otherLocale(locale)} href={alternateUrl} />
+	<link rel="alternate" hreflang="x-default" href={`${siteUrl}${imprint.path("de")}`} />
 	<meta property="og:site_name" content={siteName} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={m.imprint_page_title({}, { locale })} />

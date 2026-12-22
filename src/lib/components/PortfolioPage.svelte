@@ -5,6 +5,7 @@ import NewspaperIcon from "#lib/components/NewspaperIcon.svelte";
 import PageShell from "#lib/components/PageShell.svelte";
 import ProjectsList from "#lib/components/ProjectsList.svelte";
 import TechExperienceList from "#lib/components/TechExperienceList.svelte";
+import { openGraphLocales, otherLocale as otherLocaleOf } from "#lib/config/locales.ts";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
 import { pressEntryId, projectEntryId, skillEntryId } from "#lib/data/resume.ts";
 import { resumePdfFilename, resumePdfPath } from "#lib/data/resume-pdf.ts";
@@ -14,6 +15,8 @@ import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 import { formatMonthYear } from "#lib/utils/format-date.ts";
 import { markUsed } from "#lib/utils/mark-used.ts";
+import { imprint } from "#routes/[lang=lang]/[slug=imprint]/slugs.ts";
+import { privacy } from "#routes/[lang=lang]/[slug=privacy]/slugs.ts";
 
 interface Props {
 	content: SiteContent;
@@ -127,11 +130,11 @@ const primaryProfiles = $derived(
 	),
 );
 
-const otherLocale = $derived<Locale>(locale === "de" ? "en" : "de");
+const otherLocale = $derived(otherLocaleOf(locale));
 const t = (message: (inputs: Record<string, never>, options?: { locale?: Locale }) => string) =>
 	message({}, { locale });
 const pageUrl = $derived(`${siteUrl}/${locale}/`);
-const ogLocale = $derived(locale === "de" ? "de_DE" : "en_US");
+const ogLocale = $derived(openGraphLocales[locale]);
 const pdfPath = $derived(resumePdfPath(locale));
 const pdfFilename = $derived(resumePdfFilename(locale));
 const pdfUrl = $derived(`${siteUrl}${pdfPath}`);
@@ -147,11 +150,6 @@ const locationLabel = $derived(
 	]
 		.filter(Boolean)
 		.join(", "),
-);
-const legalLinks = $derived(
-	locale === "de"
-		? { imprint: "/de/impressum/", privacy: "/de/datenschutz/" }
-		: { imprint: "/en/imprint/", privacy: "/en/privacy/" },
 );
 const educationDateFormatter = $derived(
 	new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", { year: "numeric" }),
@@ -170,6 +168,8 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 	return [start, end].filter(Boolean).join(" - ");
 };
 markUsed(() => [
+	imprint,
+	privacy,
 	projectsExpanded,
 	mentoringExpanded,
 	volunteeringExpanded,
@@ -191,7 +191,6 @@ markUsed(() => [
 	atsPdfFilename,
 	pdfDownloadLinkClass,
 	locationLabel,
-	legalLinks,
 	educationDateFormatter,
 	formatYear,
 	formatMonthYear,
@@ -259,8 +258,8 @@ markUsed(() => [
 	currentPath={`/${locale}/`}
 	alternatePath={`/${otherLocale}/`}
 	footerLinks={[
-		{ href: legalLinks.imprint, label: t(m.nav_imprint) },
-		{ href: legalLinks.privacy, label: t(m.nav_privacy) },
+		{ href: imprint.path(locale), label: t(m.nav_imprint) },
+		{ href: privacy.path(locale), label: t(m.nav_privacy) },
 	]}
 	mainClass="mx-auto flex max-w-6xl flex-col gap-24 px-6 pb-20 pt-10 sm:px-8 lg:px-12"
 >
