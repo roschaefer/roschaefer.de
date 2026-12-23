@@ -1,3 +1,4 @@
+import type { ResumeFeatured } from "#lib/types/resume.ts";
 import source from "../../../resume.i18n.json";
 
 const locales = ["de", "en"] as const;
@@ -85,90 +86,58 @@ const assertDatedEntriesHaveRequiredDates = (value: unknown, path: string[] = []
 	}
 };
 
+const entriesWithId = (entries: unknown, section: string) => {
+	const withId = (Array.isArray(entries) ? entries : [])
+		.filter(isPlainObject)
+		.filter((entry) => typeof entry.id === "string");
+
+	if (withId.length !== new Set(withId.map((entry) => entry.id)).size) {
+		throw new Error(`${section} ids in resume.i18n.json must be unique.`);
+	}
+
+	return withId;
+};
+
+const featuredEntryTypes = {
+	projectIds: "experience",
+	talkIds: "presentation",
+	mentoringIds: "mentoring",
+	volunteeringIds: "volunteering",
+	educationIds: "education",
+} as const satisfies Record<keyof ResumeFeatured, string>;
+
 const assertFeaturedReferencesAreValid = (value: Record<string, unknown>) => {
-	const projects = Array.isArray(value.projects) ? value.projects : [];
-	const projectIds = projects
-		.map((entry) => (isPlainObject(entry) && typeof entry.id === "string" ? entry.id : null))
-		.filter((entry): entry is string => entry !== null);
+	const projects = entriesWithId(value.projects, "Project");
+	const education = entriesWithId(value.education, "Education");
 
-	if (projectIds.length !== new Set(projectIds).size) {
-		throw new Error("Project ids in resume.i18n.json must be unique.");
-	}
-
-	const featured = isPlainObject(value.featured) ? value.featured : null;
-	if (!featured) {
-		return;
-	}
-
-	if ("projectIds" in featured) {
-		if (
-			!Array.isArray(featured.projectIds) ||
-			featured.projectIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.projectIds must be an array of strings.");
-		}
-
-		if (featured.projectIds.length !== new Set(featured.projectIds).size) {
-			throw new Error("featured.projectIds must not contain duplicates.");
-		}
-
-		for (const id of featured.projectIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.projectIds references unknown project id "${id}".`);
-			}
+	const featured = isPlainObject(value.featured) ? value.featured : {};
+	for (const key of Object.keys(featured)) {
+		if (!(key in featuredEntryTypes)) {
+			throw new Error(
+				`featured.${key} is unknown, expected one of ${Object.keys(featuredEntryTypes).join(", ")}.`,
+			);
 		}
 	}
 
-	if ("talkIds" in featured) {
-		if (!Array.isArray(featured.talkIds) || featured.talkIds.some((id) => typeof id !== "string")) {
-			throw new Error("featured.talkIds must be an array of strings.");
+	for (const [key, type] of Object.entries(featuredEntryTypes)) {
+		if (!(key in featured)) {
+			continue;
 		}
 
-		if (featured.talkIds.length !== new Set(featured.talkIds).size) {
-			throw new Error("featured.talkIds must not contain duplicates.");
+		const ids = featured[key];
+		if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
+			throw new Error(`featured.${key} must be an array of strings.`);
 		}
 
-		for (const id of featured.talkIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.talkIds references unknown project id "${id}".`);
-			}
-		}
-	}
-
-	if ("mentoringIds" in featured) {
-		if (
-			!Array.isArray(featured.mentoringIds) ||
-			featured.mentoringIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.mentoringIds must be an array of strings.");
+		if (ids.length !== new Set(ids).size) {
+			throw new Error(`featured.${key} must not contain duplicates.`);
 		}
 
-		if (featured.mentoringIds.length !== new Set(featured.mentoringIds).size) {
-			throw new Error("featured.mentoringIds must not contain duplicates.");
-		}
-
-		for (const id of featured.mentoringIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.mentoringIds references unknown project id "${id}".`);
-			}
-		}
-	}
-
-	if ("volunteeringIds" in featured) {
-		if (
-			!Array.isArray(featured.volunteeringIds) ||
-			featured.volunteeringIds.some((id) => typeof id !== "string")
-		) {
-			throw new Error("featured.volunteeringIds must be an array of strings.");
-		}
-
-		if (featured.volunteeringIds.length !== new Set(featured.volunteeringIds).size) {
-			throw new Error("featured.volunteeringIds must not contain duplicates.");
-		}
-
-		for (const id of featured.volunteeringIds) {
-			if (!projectIds.includes(id)) {
-				throw new Error(`featured.volunteeringIds references unknown project id "${id}".`);
+		const candidates =
+			type === "education" ? education : projects.filter((project) => project.type === type);
+		for (const id of ids) {
+			if (!candidates.some((entry) => entry.id === id)) {
+				throw new Error(`featured.${key}: "${id}" is not the id of any ${type} entry.`);
 			}
 		}
 	}
@@ -230,11 +199,11 @@ const assertStructuredLinks = (value: unknown, path: string[] = []) => {
 	}
 };
 
-export const validateResumeParity = () => {
-	assertNoGeneratedFieldsInSource(source);
-	assertValidLocalizedNodes(source);
-	assertDatedEntriesHaveRequiredDates(source);
-	assertFeaturedReferencesAreValid(source);
-	assertProjectTypesAreValid(source);
-	assertStructuredLinks(source);
+export const validateResumeParity = (resume: Record<string, unknown> = source) => {
+	assertNoGeneratedFieldsInSource(resume);
+	assertValidLocalizedNodes(resume);
+	assertDatedEntriesHaveRequiredDates(resume);
+	assertProjectTypesAreValid(resume);
+	assertFeaturedReferencesAreValid(resume);
+	assertStructuredLinks(resume);
 };
