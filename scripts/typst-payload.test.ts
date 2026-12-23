@@ -5,8 +5,9 @@ import { createTypstPayload } from "./typst-payload.ts";
 
 const now = new Date("2025-06-15");
 
-const project = (overrides: Partial<ResumeProject> & { name: string }): ResumeProject => ({
-	id: overrides.name,
+const project = (
+	overrides: Partial<ResumeProject> & Pick<ResumeProject, "id" | "name">,
+): ResumeProject => ({
 	type: "experience",
 	startDate: "2024-01-01",
 	...overrides,
@@ -34,6 +35,7 @@ describe("createTypstPayload", () => {
 	it("links redacted clients to the on-request page instead of any project url", () => {
 		const result = payload([
 			project({
+				id: "newsroom-dialog",
 				name: "Newsroom dialog",
 				entity: "ta***bH",
 				redacted: true,
@@ -54,14 +56,17 @@ describe("createTypstPayload", () => {
 	});
 
 	it("labels a redacted client without a redacted name as on request", () => {
-		const [entry] = payload([project({ name: "Platform", redacted: true })], "de").experience;
+		const [entry] = payload(
+			[project({ id: "platform", name: "Platform", redacted: true })],
+			"de",
+		).experience;
 
 		expect(entry.entity).toBe("Name auf Anfrage");
 		expect(entry.url).toBe("https://roschaefer.de/de/auf-anfrage/");
 	});
 
 	it("formats periods per locale and marks ongoing work as present", () => {
-		const projects = [project({ name: "Ongoing", startDate: "2024-01-01" })];
+		const projects = [project({ id: "ongoing", name: "Ongoing", startDate: "2024-01-01" })];
 
 		expect(payload(projects, "en").experience[0].period).toBe("Jan 2024 - Present");
 		expect(payload(projects, "de").experience[0].period).toBe("Jan. 2024 - Heute");
@@ -69,7 +74,11 @@ describe("createTypstPayload", () => {
 
 	it("strips markdown links from descriptions", () => {
 		const [entry] = payload([
-			project({ name: "Site", description: "Built with [SvelteKit](https://svelte.dev)\n today." }),
+			project({
+				id: "site",
+				name: "Site",
+				description: "Built with [SvelteKit](https://svelte.dev)\n today.",
+			}),
 		]).experience;
 
 		expect(entry.description).toBe("Built with SvelteKit today.");
@@ -87,10 +96,15 @@ describe("createTypstPayload", () => {
 
 	it("keeps three talks and at most six keywords per project", () => {
 		const talks = ["2019", "2018", "2017", "2016"].map((year) =>
-			project({ name: `Talk ${year}`, type: "presentation", startDate: `${year}-05-01` }),
+			project({
+				id: `talk-${year}`,
+				name: `Talk ${year}`,
+				type: "presentation",
+				startDate: `${year}-05-01`,
+			}),
 		);
 		const keywords = ["A", "B", "C", "D", "E", "F", "G"];
-		const result = payload([...talks, project({ name: "Job", keywords })]);
+		const result = payload([...talks, project({ id: "job", name: "Job", keywords })]);
 
 		expect(result.talks.map((talk) => talk.name)).toEqual(["Talk 2019", "Talk 2018", "Talk 2017"]);
 		expect(result.experience[0].keywords).toEqual(keywords.slice(0, 6));
@@ -99,6 +113,7 @@ describe("createTypstPayload", () => {
 	it("curates the 15 most recent technologies and keeps all for the ATS variant", () => {
 		const projects = Array.from({ length: 20 }, (_, index) =>
 			project({
+				id: `job-${index}`,
 				name: `Job ${index}`,
 				startDate: `${2000 + index}-01-01`,
 				endDate: `${2000 + index}-12-01`,
