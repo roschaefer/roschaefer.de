@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onMount, tick } from "svelte";
 import SkillProjectMentions from "#lib/components/SkillProjectMentions.svelte";
-import { projectEntryId, skillEntryId } from "#lib/data/resume.ts";
+import { skillEntryId } from "#lib/data/resume.ts";
 import * as m from "#lib/paraglide/messages.js";
 import { getLocale } from "#lib/paraglide/runtime.js";
 import type { SiteContent } from "#lib/utils/content.ts";
@@ -255,8 +255,8 @@ onMount(() => {
 							<ul class="mt-2 list-none space-y-1 p-0 pl-1 text-sm">
 								{#each entry.projects as project}
 									<li>
-										{#if linkableProjectIds.has(projectEntryId(project))}
-											<a href={`#${projectEntryId(project)}`}>{project.name}</a>
+										{#if linkableProjectIds.has(project.id)}
+											<a href={`#${project.id}`}>{project.name}</a>
 										{:else}
 											{project.name}
 										{/if}

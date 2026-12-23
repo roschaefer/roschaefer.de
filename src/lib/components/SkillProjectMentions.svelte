@@ -9,7 +9,6 @@ export const shouldCollapseSkillProjects = (
 
 <script lang="ts">
 import { onMount, tick } from "svelte";
-import { projectEntryId } from "#lib/data/resume.ts";
 import * as m from "#lib/paraglide/messages.js";
 import type { SiteContent } from "#lib/utils/content.ts";
 
@@ -44,7 +43,7 @@ onMount(() => {
 
 <span id={listId}>
 	{#each visibleProjects as project, index}
-		{@const projectId = projectEntryId(project)}
+		{@const projectId = project.id}
 		{@const isFirstRevealed = index === skillProjectPreviewLimit}
 		{#if index > 0}{", "}{/if}<span
 			id={isFirstRevealed ? firstRevealedId : undefined}

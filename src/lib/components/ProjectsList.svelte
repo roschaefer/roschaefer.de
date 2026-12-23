@@ -2,7 +2,7 @@
 import { onMount, tick } from "svelte";
 import NewspaperIcon from "#lib/components/NewspaperIcon.svelte";
 import ProjectKeywordPills from "#lib/components/ProjectKeywordPills.svelte";
-import { pressEntryId, projectEntryId } from "#lib/data/resume.ts";
+import { pressEntryId } from "#lib/data/resume.ts";
 import { printLinkLabel } from "#lib/data/short-links.ts";
 import * as m from "#lib/paraglide/messages.js";
 import { getLocale } from "#lib/paraglide/runtime.js";
@@ -42,11 +42,10 @@ const isExpanded = $derived(!enhanced || expanded || !collapses);
 const redactedClientPath = $derived(redactedClient.path(locale));
 type ProjectListEntry = Props["featured"][number] | Props["remaining"][number];
 
-const projectKeywordListId = (project: ProjectListEntry, index: number) =>
-	`project-keywords-${project.id ?? `${project.name}-${project.startDate}-${index}`}`;
+const projectKeywordListId = (project: ProjectListEntry) => `project-keywords-${project.id}`;
 
 const expand = async () => {
-	const firstRevealedId = projectEntryId(remaining[0]);
+	const firstRevealedId = remaining[0].id;
 	expanded = true;
 	await tick();
 	document.getElementById(firstRevealedId)?.focus({ preventScroll: true });
@@ -58,12 +57,12 @@ onMount(() => {
 </script>
 
 <div class="grid gap-6 lg:grid-cols-2">
-	{#each featured as project, index}
-		{@render projectCard(project, index)}
+	{#each featured as project}
+		{@render projectCard(project)}
 	{/each}
 	{#if isExpanded}
-		{#each remaining as project, index}
-			{@render projectCard(project, featured.length + index)}
+		{#each remaining as project}
+			{@render projectCard(project)}
 		{/each}
 	{/if}
 	{#if enhanced && collapses && !expanded}
@@ -77,15 +76,15 @@ onMount(() => {
 	{/if}
 </div>
 
-{#snippet projectCard(project: ProjectListEntry, projectIndex: number)}
-	{@const keywordListId = projectKeywordListId(project, projectIndex)}
+{#snippet projectCard(project: ProjectListEntry)}
+	{@const keywordListId = projectKeywordListId(project)}
 	{@const projectKeywords = project.keywords ?? []}
 	{@const pressLinks = (project.links ?? []).filter((link) => link.kind === "press")}
 	<article
-		id={projectEntryId(project)}
+		id={project.id}
 		tabindex="-1"
 		class="anchor-target-card theme-card scroll-mt-8 rounded-[1.75rem] p-6 transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand-cyan)]"
-		class:anchor-target-card-active={activeAnchorTargetId === projectEntryId(project)}
+		class:anchor-target-card-active={activeAnchorTargetId === project.id}
 	>
 		<header class="space-y-3">
 			<p class="text-xs uppercase tracking-[0.28em] text-[var(--color-brand-muted)]">

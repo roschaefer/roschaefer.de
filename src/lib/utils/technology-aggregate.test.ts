@@ -30,26 +30,4 @@ describe("createTechnologyAggregates", () => {
 		]);
 		expect(kubernetes?.projectCount).toBe(2);
 	});
-
-	it("falls back to name and dates for identity when id is missing", () => {
-		const result = createTechnologyAggregates(
-			[
-				{
-					name: "A",
-					startDate: "2024-01-01",
-					endDate: "2024-06-01",
-					keywords: ["Svelte"],
-				},
-				{
-					name: "A",
-					startDate: "2024-01-01",
-					endDate: "2024-06-01",
-					keywords: ["Svelte"],
-				},
-			],
-			new Date("2024-07-01"),
-		);
-
-		expect(result.find((entry) => entry.name === "Svelte")?.projects).toHaveLength(1);
-	});
 });
