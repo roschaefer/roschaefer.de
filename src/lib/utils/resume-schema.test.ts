@@ -28,6 +28,11 @@ describe("resume schema", () => {
 		await expect(validateResumeSchema(resume)).resolves.toBeUndefined();
 	});
 
+	it.each([de, en])("gives every project and education entry an id for its anchor", (resume) => {
+		const withoutId = [...resume.projects, ...resume.education].filter((entry) => !entry.id);
+		expect(withoutId).toEqual([]);
+	});
+
 	it.each([de, en])("keeps resume free of inline markdown links", (resume) => {
 		expect(collectMarkdownLinks(resume)).toEqual([]);
 	});

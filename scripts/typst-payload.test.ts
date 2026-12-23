@@ -6,6 +6,7 @@ import { createTypstPayload } from "./typst-payload.ts";
 const now = new Date("2025-06-15");
 
 const project = (overrides: Partial<ResumeProject> & { name: string }): ResumeProject => ({
+	id: overrides.name,
 	type: "experience",
 	startDate: "2024-01-01",
 	...overrides,

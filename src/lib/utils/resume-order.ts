@@ -4,9 +4,6 @@ type ResumeEntryIdentity = {
 	id?: string;
 	name?: string;
 	title?: string;
-	institution?: string;
-	area?: string;
-	url?: string;
 };
 
 type ResumeRangeDatedEntry = ResumeEntryIdentity & {
@@ -23,30 +20,6 @@ type ResumePointDatedEntry = ResumeEntryIdentity & {
 
 export type ResumeDatedEntry = ResumeRangeDatedEntry | ResumePointDatedEntry;
 
-const resumeEntryId = (entry: { id?: string; name?: string; url?: string }): string => {
-	if (entry.id) {
-		return entry.id;
-	}
-
-	if (entry.url) {
-		try {
-			const url = new URL(entry.url);
-			const path = `${url.hostname}${url.pathname}${url.search}`;
-			return path
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, "-")
-				.replace(/^-+|-+$/g, "");
-		} catch {
-			// Fall back to the title-based key below.
-		}
-	}
-
-	return (entry.name ?? "entry")
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "");
-};
-
 const isRangeDatedEntry = (entry: ResumeDatedEntry): entry is ResumeRangeDatedEntry =>
 	"startDate" in entry || "endDate" in entry;
 
@@ -61,24 +34,13 @@ export const isDatedEntry = (value: unknown): value is ResumeDatedEntry =>
 export const isDatedEntryArray = (value: unknown[]): value is ResumeDatedEntry[] =>
 	value.every(isDatedEntry);
 
-export const datedEntryId = (entry: ResumeDatedEntry): string => {
-	if (entry.institution) {
-		return `${entry.institution}-${entry.area ?? "no-area"}`
-			.toLowerCase()
-			.replace(/[^a-z0-9]+/g, "-");
-	}
-
-	if (entry.title) {
-		return resumeEntryId({ name: entry.title, url: entry.url, id: entry.id });
-	}
-
-	return resumeEntryId(entry);
-};
+const entryLabel = (entry: ResumeDatedEntry): string =>
+	entry.id ?? entry.title ?? entry.name ?? "without id";
 
 export const datedEntrySortValue = (entry: ResumeDatedEntry, section: string): string => {
 	if (isRangeDatedEntry(entry)) {
 		if (!entry.startDate) {
-			throw new Error(`${section} entry ${datedEntryId(entry)} is missing startDate.`);
+			throw new Error(`${section} entry ${entryLabel(entry)} is missing startDate.`);
 		}
 
 		return entry.endDate ?? entry.startDate;
@@ -86,13 +48,13 @@ export const datedEntrySortValue = (entry: ResumeDatedEntry, section: string): s
 
 	if (isPointDatedEntry(entry)) {
 		if (!entry.date) {
-			throw new Error(`${section} entry ${datedEntryId(entry)} is missing date.`);
+			throw new Error(`${section} entry ${entryLabel(entry)} is missing date.`);
 		}
 
 		return entry.date;
 	}
 
-	throw new Error(`${section} entry ${datedEntryId(entry)} is not date-sortable.`);
+	throw new Error(`${section} entry ${entryLabel(entry)} is not date-sortable.`);
 };
 
 export const sortResumeSection = (

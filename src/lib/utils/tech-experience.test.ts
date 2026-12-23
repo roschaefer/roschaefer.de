@@ -6,12 +6,14 @@ describe("createTechExperience", () => {
 		const result = createTechExperience(
 			[
 				{
+					id: "a",
 					name: "A",
 					startDate: "2020-01-01",
 					endDate: "2020-12-01",
 					keywords: ["TypeScript"],
 				},
 				{
+					id: "b",
 					name: "B",
 					startDate: "2020-06-01",
 					endDate: "2021-03-01",
@@ -33,6 +35,7 @@ describe("createTechExperience", () => {
 		const result = createTechExperience(
 			[
 				{
+					id: "a",
 					name: "A",
 					startDate: "2024-01-01",
 					keywords: ["Svelte", "TypeScript"],
@@ -53,6 +56,7 @@ describe("createTechExperience", () => {
 		const result = createTechExperience(
 			[
 				{
+					id: "a",
 					name: "A",
 					startDate: "2020-01-01",
 					endDate: "2021-03-01",
@@ -70,18 +74,21 @@ describe("createTechExperience", () => {
 		const result = createTechExperience(
 			[
 				{
+					id: "legacy-app",
 					name: "Legacy app",
 					startDate: "2018-01-01",
 					endDate: "2021-12-01",
 					keywords: ["PHP"],
 				},
 				{
+					id: "client-a",
 					name: "Client A",
 					startDate: "2024-01-01",
 					endDate: "2024-06-01",
 					keywords: ["Svelte"],
 				},
 				{
+					id: "client-b",
 					name: "Client B",
 					startDate: "2024-08-01",
 					endDate: "2025-02-01",

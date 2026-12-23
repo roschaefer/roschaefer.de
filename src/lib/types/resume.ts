@@ -40,7 +40,7 @@ export type ResumeBasics = Omit<JsonResumeBasics, "profiles"> & {
 
 export type ResumeProject = JsonResumeProject & {
 	/** Not part of the JSON Resume schema — used for stable anchor ids. */
-	id?: string;
+	id: string;
 	name: string;
 	startDate: string;
 	/** Not part of the JSON Resume schema — press/award coverage for this entry. */
@@ -58,7 +58,7 @@ export type ResumeAward = JsonResumeAward & {
 
 export type ResumeEducation = JsonResumeEducation & {
 	/** Not part of the JSON Resume schema — used for stable anchor ids. */
-	id?: string;
+	id: string;
 	institution: string;
 	area: string;
 	studyType: string;

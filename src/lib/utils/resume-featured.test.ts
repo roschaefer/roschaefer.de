@@ -88,12 +88,4 @@ describe("resume featured", () => {
 			"c",
 		]);
 	});
-
-	it("distinguishes id-less projects by identity instead of id", () => {
-		const resolvedIdLess = { name: "Resolved", startDate: "2024-01-01" };
-		const remainingIdLess = { name: "Remaining", startDate: "2023-01-01" };
-		const projects = [resolvedIdLess, remainingIdLess];
-
-		expect(createRemainingProjects(projects, [resolvedIdLess])).toEqual([remainingIdLess]);
-	});
 });

@@ -17,11 +17,7 @@ export const createFeaturedProjects = <T extends ResumeProject>(
 	projects: T[] = [],
 	projectIds: string[] = [],
 ): T[] => {
-	return pickByKey(
-		projects.filter((project): project is T & { id: string } => typeof project.id === "string"),
-		projectIds,
-		(project) => project.id,
-	);
+	return pickByKey(projects, projectIds, (project) => project.id);
 };
 
 /**
@@ -49,14 +45,7 @@ export const createRemainingProjects = <T extends ResumeProject>(
 export const createFeaturedEducation = (
 	education: ResumeEducation[] = [],
 	educationIds: string[] = [],
-): ResumeEducation[] =>
-	pickByKey(
-		education.filter(
-			(entry): entry is ResumeEducation & { id: string } => typeof entry.id === "string",
-		),
-		educationIds,
-		(entry) => entry.id,
-	);
+): ResumeEducation[] => pickByKey(education, educationIds, (entry) => entry.id);
 
 export const getFeaturedConfig = (featured?: ResumeFeatured): Required<ResumeFeatured> => ({
 	projectIds: featured?.projectIds ?? [],

@@ -8,7 +8,7 @@ import ProjectsList from "#lib/components/ProjectsList.svelte";
 import TechExperienceList from "#lib/components/TechExperienceList.svelte";
 import { openGraphLocales, otherLocale as otherLocaleOf } from "#lib/config/locales.ts";
 import { siteImage, siteName, siteUrl } from "#lib/config/site.ts";
-import { pressEntryId, projectEntryId, skillEntryId } from "#lib/data/resume.ts";
+import { pressEntryId, skillEntryId } from "#lib/data/resume.ts";
 import { resumePdfFilename, resumePdfPath } from "#lib/data/resume-pdf.ts";
 import { printLinkLabel } from "#lib/data/short-links.ts";
 import * as m from "#lib/paraglide/messages.js";
@@ -40,7 +40,7 @@ const linkableProjectIds = $derived(
 			...content.remainingMentoringProjects,
 			...content.volunteeringProjects,
 			...content.remainingVolunteeringProjects,
-		].map((project) => projectEntryId(project)),
+		].map((project) => project.id),
 	),
 );
 const linkableSkillIds = $derived(
@@ -55,13 +55,13 @@ const anchorTargetIds = $derived(
 	new Set([...linkableProjectIds, ...linkableSkillIds, ...pressAnchorIds]),
 );
 const remainingProjectIds = $derived(
-	new Set(content.remainingProjects.map((project) => projectEntryId(project))),
+	new Set(content.remainingProjects.map((project) => project.id)),
 );
 const remainingMentoringProjectIds = $derived(
-	new Set(content.remainingMentoringProjects.map((project) => projectEntryId(project))),
+	new Set(content.remainingMentoringProjects.map((project) => project.id)),
 );
 const remainingVolunteeringProjectIds = $derived(
-	new Set(content.remainingVolunteeringProjects.map((project) => projectEntryId(project))),
+	new Set(content.remainingVolunteeringProjects.map((project) => project.id)),
 );
 const scrollBehavior = (): ScrollBehavior =>
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -603,7 +603,7 @@ const formatEducationPeriod = (entry: SiteContent["education"][number]) => {
 										{formatYear(feature.project.startDate)}
 									</p>
 									<h3 class="theme-heading">
-										<a href={`#${projectEntryId(feature.project)}`}>
+										<a href={`#${feature.project.id}`}>
 											{feature.project.name}
 										</a>
 									</h3>

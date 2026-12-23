@@ -21,6 +21,7 @@ describe("resume skills", () => {
 	it("derives locale-specific skills from the same project data", () => {
 		const projects = [
 			{
+				id: "a",
 				name: "A",
 				startDate: "2024-01-01",
 				endDate: "2024-03-01",
@@ -48,18 +49,21 @@ describe("resume skills", () => {
 		const skills = createResumeSkills(
 			[
 				{
+					id: "legacy",
 					name: "Legacy",
 					startDate: "2018-01-01",
 					endDate: "2020-12-01",
 					keywords: ["PHP"],
 				},
 				{
+					id: "recent-a",
 					name: "Recent A",
 					startDate: "2024-01-01",
 					endDate: "2024-06-01",
 					keywords: ["Svelte"],
 				},
 				{
+					id: "recent-b",
 					name: "Recent B",
 					startDate: "2024-09-01",
 					keywords: ["Svelte"],
