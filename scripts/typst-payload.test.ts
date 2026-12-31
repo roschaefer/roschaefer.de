@@ -72,6 +72,11 @@ describe("createTypstPayload", () => {
 		expect(payload(projects, "de").experience[0].period).toBe("Jan. 2024 - Heute");
 	});
 
+	it("says as of which month the durations are counted", () => {
+		expect(payload([], "en").asOf).toBe("As of June 2025");
+		expect(payload([], "de").asOf).toBe("Stand: Juni 2025");
+	});
+
 	it("strips markdown links from descriptions", () => {
 		const [entry] = payload([
 			project({

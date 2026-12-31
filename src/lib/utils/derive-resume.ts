@@ -44,7 +44,7 @@ const localizeValue = (value: unknown, locale: Locale): unknown => {
 // into a single locale's JSON Resume data, sorts dated sections, and computes
 // skills. Pure and redaction-agnostic - it has no idea whether the source it
 // was handed is redacted or real, it just localizes whatever it's given.
-export const deriveResume = (source: unknown, locale: Locale): Resume => {
+export const deriveResume = (source: unknown, locale: Locale, now = new Date()): Resume => {
 	const resume = localizeValue(source, locale) as Record<string, unknown>;
 	const { featured: _featured, ...resumeWithoutFeatured } = resume;
 
@@ -54,6 +54,8 @@ export const deriveResume = (source: unknown, locale: Locale): Resume => {
 		skills: createResumeSkills(
 			(resumeWithoutFeatured.projects as Resume["projects"]) ?? [],
 			locale,
+			now,
 		),
+		meta: { lastModified: now.toISOString() },
 	} as unknown as Resume);
 };

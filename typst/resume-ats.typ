@@ -61,6 +61,8 @@
 #item-meta(data.labels.website + ": " + data.basics.websiteLabel)
 #v(1pt)
 #item-meta(data.labels.email + ": " + data.basics.email)
+#v(1pt)
+#item-meta(data.asOf)
 
 #v(10pt)
 

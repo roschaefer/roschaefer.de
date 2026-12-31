@@ -28,6 +28,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 		dateLocale: "de-DE",
 		labels: {
 			documentTitle: "Lebenslauf",
+			asOf: "Stand:",
 			skills: "Technologien",
 			skillsRecent: "Aktuelle Technologien",
 			languages: "Sprachen",
@@ -51,6 +52,7 @@ const localeConfigs: Record<Locale, LocaleConfig> = {
 		dateLocale: "en-US",
 		labels: {
 			documentTitle: "Resume",
+			asOf: "As of",
 			skills: "Technologies",
 			skillsRecent: "Recent Technologies",
 			languages: "Languages",
@@ -82,6 +84,15 @@ const formatters = Object.fromEntries(
 		}),
 	]),
 );
+
+const formatAsOf = (now: Date, { dateLocale, labels }: LocaleConfig): string => {
+	const month = new Intl.DateTimeFormat(dateLocale, {
+		month: "long",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(now);
+	return `${labels.asOf} ${month}`;
+};
 
 const stripMarkdownLinks = (value: string): string =>
 	value
@@ -237,6 +248,7 @@ export const createTypstPayload = (
 
 	return {
 		locale,
+		asOf: formatAsOf(now, config),
 		labels: config.labels,
 		basics: {
 			name: resume.basics.name,
