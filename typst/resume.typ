@@ -1,4 +1,4 @@
-#import "template/theme.typ": brand, chip, item-copy, item-meta, item-title, link-list, section-heading
+#import "template/theme.typ": brand, chip, item-copy, item-meta, item-title, link-list, muted, section-heading
 
 #let lang = sys.inputs.at("lang", default: "de")
 #let data = json("content/" + lang + ".typ.json")
@@ -8,6 +8,7 @@
 #set page(
   paper: "a4",
   margin: (top: 14mm, right: 15mm, bottom: 15mm, left: 15mm),
+  footer: align(right, text(size: 7pt, fill: muted)[#data.asOf]),
 )
 
 #set text(lang: lang, font: "Titillium", fallback: true, size: 9pt, fill: rgb("#12181f"))
